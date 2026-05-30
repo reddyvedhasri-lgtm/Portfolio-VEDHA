@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Resume Validator Product Journey | Vedha Sri Reddy</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    .project-container {
+      max-width: 1200px;
+      margin: 120px auto 60px;
+      padding: 0 1.5rem;
+    }
+
+    .back-btn {
+      position: fixed;
+      top: 2rem;
+      left: 2rem;
+      background: var(--glass-bg);
+      border: var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      padding: 0.6rem 1.4rem;
+      border-radius: 30px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      z-index: 1001;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: var(--transition-smooth);
+    }
+
+    .back-btn:hover {
+      background: var(--glass-bg-hover);
+      transform: translateX(-4px);
+    }
+
+    /* Layout Split: Journey Left, Prototype Right */
+    .journey-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 992px) {
+      .journey-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Journey Tabs Sidebar Navigation */
+    .journey-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid rgba(168, 85, 247, 0.15);
+      padding-bottom: 1.25rem;
+    }
+
+    .journey-tab-btn {
+      background: rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(168, 85, 247, 0.12);
+      padding: 0.75rem 1.5rem;
+      border-radius: 30px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: var(--transition-smooth);
+    }
+
+    .journey-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--color-lavender);
+    }
+
+    .journey-tab-btn.active {
+      background: var(--grad-primary);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(168, 85, 247, 0.2);
+    }
+
+    /* Content Area */
+    .journey-content-card {
+      min-height: 480px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 1.5rem;
+    }
+
+    .tab-content-panel {
+      display: none;
+      animation: fadeIn 0.5s ease-out forwards;
+    }
+
+    .tab-content-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .journey-section-title {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: var(--grad-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .journey-text {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .roadmap-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      position: relative;
+      margin-top: 1.5rem;
+      padding-left: 1.5rem;
+      border-left: 2px dashed rgba(168, 85, 247, 0.2);
+    }
+
+    .roadmap-item {
+      position: relative;
+    }
+
+    .roadmap-badge {
+      position: absolute;
+      left: -2.1rem;
+      top: 0.1rem;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--color-lavender);
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
+    }
+
+    .roadmap-item.completed .roadmap-badge {
+      background: var(--color-lavender);
+    }
+
+    .roadmap-title {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--text-main);
+      margin-bottom: 0.25rem;
+    }
+
+    .roadmap-desc {
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+
+    /* Checklist & Extractor Styling */
+    textarea.resume-input {
+      width: 100%;
+      height: 200px;
+      border: 1px solid rgba(168, 85, 247, 0.15);
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 16px;
+      padding: 1.25rem;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-main);
+      outline: none;
+      resize: none;
+      transition: var(--transition-smooth);
+      margin-bottom: 1rem;
+    }
+
+    textarea.resume-input:focus {
+      border-color: var(--color-lavender);
+      background: #fff;
+      box-shadow: 0 0 15px rgba(168, 85, 247, 0.08);
+    }
+
+    .circle-meter-box {
+      width: 80px;
+      height: 80px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .circle-svg {
+      transform: rotate(-90deg);
+      width: 100%;
+      height: 100%;
+    }
+
+    .circle-bg {
+      fill: none;
+      stroke: rgba(168, 85, 247, 0.06);
+      stroke-width: 8;
+    }
+
+    .circle-fill {
+      fill: none;
+      stroke: url(#score-grad);
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-dasharray: 251.2;
+      stroke-dashoffset: 251.2;
+      transition: stroke-dashoffset 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .circle-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .skills-tag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .skill-chip {
+      background: rgba(168, 85, 247, 0.08);
+      color: var(--color-lavender);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .suggestion-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      background: rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(0,0,0,0.01);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      font-size: 0.88rem;
+      margin-bottom: 0.75rem;
+      border-left: 4px solid #f472b6;
+    }
+
+    .suggestion-item.success {
+      border-left-color: #10b981;
+    }
+
+    .suggestion-bullet {
+      font-weight: bold;
+    }
+
+    .bullet-success { color: #10b981; }
+    .bullet-warning { color: #f472b6; }
+  </style>
+</head>
+<body>
+
+  <!-- Background Orbs -->
+  <div class="bg-canvas">
+    <div class="bg-grid"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+  </div>
+
+  <a href="/#projects" class="back-btn">← Back to Portfolio</a>
+
+  <div class="project-container">
+    
+    <div class="section-header" style="margin-bottom: 2rem;">
+      <span class="subtitle">AI Product Development Case Study</span>
+      <h2 class="title">AI Resume Validator</h2>
+    </div>
+
+    <!-- Main Journey & Prototype split -->
+    <div class="journey-grid">
+      
+      <!-- Left side: Staged Product Development Case Study -->
+      <div class="glass-card journey-content-card">
+        
+        <!-- Navigation tabs -->
+        <div class="journey-tabs">
+          <button class="journey-tab-btn active" data-tab="problem">1. Problem Statement</button>
+          <button class="journey-tab-btn" data-tab="research">2. Research</button>
+          <button class="journey-tab-btn" data-tab="concept">3. Design</button>
+          <button class="journey-tab-btn" data-tab="planning">4. Features</button>
+          <button class="journey-tab-btn" data-tab="roadmap">5. Roadmap</button>
+          <button class="journey-tab-btn" data-tab="future">6. Future Enhancements</button>
+        </div>
+
+        <!-- Panels -->
+        <div class="tab-content-panel active" id="panel-problem">
+          <h3 class="journey-section-title">The Resume Bottleneck Problem</h3>
+          <p class="journey-text">
+            In modern recruitment channels, over 75% of high-quality engineering resumes are filtered out prematurely by Applicant Tracking Systems (ATS) due to simple formatting anomalies, standard layout mismatches, or missing context-aware industry terminology. 
+          </p>
+          <p class="journey-text">
+            <strong>The Objective:</strong> Build a highly intelligent, interactive validation engine that evaluates resume quality, extracts core skill sets, ensures structural compliance, and offers real-time contextual enhancements to give candidates complete control over their career positioning.
+          </p>
+        </div>
+
+        <div class="tab-content-panel" id="panel-research">
+          <h3 class="journey-section-title">Research, Analysis & Core Insights</h3>
+          <p class="journey-text">
+            Our research focused on extracting standard recruitment checklists, understanding Applicant Tracking System (ATS) parsers, and mapping vocabulary hierarchies across multi-domain engineering disciplines:
+          </p>
+          <ul class="journey-text" style="padding-left:1.5rem; display:flex; flex-direction:column; gap:0.5rem;">
+            <li><strong>Parsing Integrity:</strong> Standard layouts (Education, Experience, Skills, Projects) must be prominently declared. Layout inconsistencies account for 40% of parser failures.</li>
+            <li><strong>Keyword Matching Density:</strong> Automated screeners search for literal matches, emphasizing core languages (Python, Java), version control (Git, GitHub), and domain paradigms (Data Analytics, AI).</li>
+            <li><strong>Formatting compliance:</strong> Excessive visual shapes, graphics, or multi-column grids confuse standard parsing scripts. Minimalist, text-clear formats score highest.</li>
+          </ul>
+        </div>
+
+        <div class="tab-content-panel" id="panel-concept">
+          <h3 class="journey-section-title">Interactive Concept Design</h3>
+          <p class="journey-text">
+            We conceptualized a clean, minimalist split-screen layout prioritizing low-friction interactivity and instant feedback loops:
+          </p>
+          <ul class="journey-text" style="padding-left:1.5rem; display:flex; flex-direction:column; gap:0.5rem;">
+            <li><strong>Interactive Input Workspace:</strong> Fast paste interaction encouraging immediate entry.</li>
+            <li><strong>Circular Scoring Dashboard:</strong> Dynamic SVG circular score indicators shifting gracefully on validate click.</li>
+            <li><strong>Visual Tag Cloud:</strong> Instantly highlighting parsed and identified technical skills to reflect screener output.</li>
+            <li><strong>Staged Recommendation Matrix:</strong> Delivering structured list suggestions separating successes from improvements.</li>
+          </ul>
+        </div>
+
+        <div class="tab-content-panel" id="panel-planning">
+          <h3 class="journey-section-title">System & Feature Planning</h3>
+          <p class="journey-text">
+            Architecting the software features into high-value functional elements:
+          </p>
+          <ul class="journey-text" style="padding-left:1.5rem; display:flex; flex-direction:column; gap:0.8rem;">
+            <li><strong>1. Section Parser Module:</strong> Employs regular expressions (regex structures) checking for essential segments (Education, Experience, Projects, Skills) within text blocks.</li>
+            <li><strong>2. Semantic Dictionary Mapping:</strong> Compares candidate text against a targeted engineering dictionary database to assess vocab density.</li>
+            <li><strong>3. Dynamic Scoring Engine:</strong> Calculations weighting section completeness (30%), keyword match index (max 30%), and length efficiency (10%).</li>
+            <li><strong>4. Responsive UI Interface:</strong> Clean HTML/CSS styled with frosted glass cards to integrate flawlessly with our brand aesthetic.</li>
+          </ul>
+        </div>
+
+        <div class="tab-content-panel" id="panel-roadmap">
+          <h3 class="journey-section-title">Product Implementation Roadmap</h3>
+          
+          <div class="roadmap-list">
+            
+            <div class="roadmap-item completed">
+              <div class="roadmap-badge"></div>
+              <div class="roadmap-title">Phase 1: Foundation & Regular Expression Model [COMPLETED]</div>
+              <div class="roadmap-desc">Developed parsing core, regex validation loops, and dynamic statistical dashboard logic.</div>
+            </div>
+
+            <div class="roadmap-item">
+              <div class="roadmap-badge"></div>
+              <div class="roadmap-title">Phase 2: PDF Parsing Integration [PLANNING]</div>
+              <div class="roadmap-desc">Integrate PDF.js API parsing layers to enable drag-and-drop document upload and text stream conversion.</div>
+            </div>
+
+            <div class="roadmap-item">
+              <div class="roadmap-badge"></div>
+              <div class="roadmap-title">Phase 3: LLM & Semantic Parsing API [FUTURE]</div>
+              <div class="roadmap-desc">Incorporate large language models (LLMs) to perform context-aware semantic parsing and job compatibility checks.</div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="tab-content-panel" id="panel-future">
+          <h3 class="journey-section-title">Future Enhancements</h3>
+          <p class="journey-text">
+            Our long-term engineering vision for the product covers scaling the client utility:
+          </p>
+          <ul class="journey-text" style="padding-left:1.5rem; display:flex; flex-direction:column; gap:0.5rem;">
+            <li><strong>Automated Formatting Engine:</strong> Auto-reformatting layouts into text-compliant standard PDF shapes with one click.</li>
+            <li><strong>Multi-job JD Comparison:</strong> Allow candidate to paste a job description (JD) and perform dynamic correlation metrics to highlight missing skill gaps.</li>
+            <li><strong>Predictive Hiring Analytics:</strong> Analyze historical hiring grids to score the candidate's chance of landing an interview based on structural alignment.</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Right side: Real Working Interactive Prototype -->
+      <div class="glass-card" style="display:flex; flex-direction:column; gap:1.5rem;">
+        <h3 style="font-family:var(--font-heading); font-size:1.3rem; font-weight:800; border-bottom:1px solid rgba(168, 85, 247, 0.1); padding-bottom:0.75rem; margin-bottom:0.5rem;">Validation Engine Prototype</h3>
+        
+        <textarea class="resume-input" id="resume-text-input" placeholder="Paste your resume content or layout text structure here..."></textarea>
+        
+        <div style="display:flex; gap:0.75rem;">
+          <button class="btn btn-primary" id="validate-resume-btn" style="flex:1;">Run Scan</button>
+          <button class="btn btn-secondary" id="load-sample-resume-btn">Load Demo</button>
+        </div>
+
+        <!-- circular scoring -->
+        <div style="display:flex; align-items:center; gap:1.5rem; background:rgba(255,255,255,0.3); border-radius:16px; padding:1rem; margin-top:0.5rem;">
+          <div class="circle-meter-box">
+            <svg class="circle-svg" viewBox="0 0 100 100">
+              <circle class="circle-bg" cx="50" cy="50" r="40"/>
+              <circle class="circle-fill" id="score-circle-fill" cx="50" cy="50" r="40"/>
+              <defs>
+                <linearGradient id="score-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop stop-color="#c084fc"/>
+                  <stop offset="100%" stop-color="#ffb0a0"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="circle-text" id="score-val-text">0</span>
+          </div>
+          <div>
+            <h4 style="font-family:var(--font-heading); font-size:1.1rem; font-weight:800; color:var(--text-main); margin-bottom:0.15rem;" id="score-label-text">Ready for Scan</h4>
+            <p style="color:var(--text-light); font-size:0.85rem;" id="score-desc-text">Provide resume text to analyze formatting and keyword metrics.</p>
+          </div>
+        </div>
+
+        <!-- Parsed Skill Cloud -->
+        <div>
+          <h4 style="font-family:var(--font-heading); font-size:0.95rem; font-weight:800; color:var(--text-main);">Extracted Skill Keywords:</h4>
+          <div class="skills-tag-grid" id="skills-tag-container">
+            <span style="color:var(--text-light); font-size:0.85rem;">No keywords extracted yet.</span>
+          </div>
+        </div>
+
+        <!-- Suggestion box -->
+        <div>
+          <h4 style="font-family:var(--font-heading); font-size:0.95rem; font-weight:800; color:var(--text-main); margin-bottom:0.5rem;">Validation Recommendations:</h4>
+          <div id="suggestion-container">
+            <!-- Recommendations dynamically generated -->
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    // Tab switching logic
+    const tabs = document.querySelectorAll('.journey-tab-btn');
+    const panels = document.querySelectorAll('.tab-content-panel');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+
+        tab.classList.add('active');
+        const activePanel = document.getElementById(`panel-${tab.getAttribute('data-tab')}`);
+        if (activePanel) {
+          activePanel.classList.add('active');
+        }
+      });
+    });
+
+    // Prototype Logic
+    const sampleResume = `VEDHA SRI REDDY
+Computer Science Engineering Student
+Email: vedha@gmail.com | LinkedIn: linkedin.com/in/vedha-sri-reddy-908bb237a
+
+EDUCATION
+B.Tech in Computer Science Engineering (Ongoing)
+Relevant Courses: Discrete Mathematics, DBMS, Java.
+
+WORK EXPERIENCE
+Cybersecurity & AI Intern (June 2026 - Present)
+- Built automated workflows using AI Tools and Prompt Engineering.
+- Handled network security assessment files.
+
+ACADEMIC PROJECTS
+1. Smart Sudoku Puzzle Generator (Python)
+- Developed optimization solver grids using Python backtracking structures.
+
+2. Tic Tac Toe Game (HTML, CSS, JavaScript)
+- Created responsive grid structures with local scoreboard mechanics.
+
+SKILLS
+- Languages: Python, Java, JavaScript, HTML, CSS.
+- Databases: DBMS, SQL.
+- Tools: VS Code, GitHub, Excel.
+- Concepts: Network Security, Artificial Intelligence, threat awareness.`;
+
+    const vocabDictionary = [
+      { key: 'python', name: 'Python' },
+      { key: 'java', name: 'Java' },
+      { key: 'javascript', name: 'JavaScript' },
+      { key: 'html', name: 'HTML' },
+      { key: 'css', name: 'CSS' },
+      { key: 'sql', name: 'SQL/Databases' },
+      { key: 'dbms', name: 'DBMS' },
+      { key: 'git', name: 'Git' },
+      { key: 'github', name: 'GitHub' },
+      { key: 'vscode', name: 'VS Code' },
+      { key: 'excel', name: 'Excel' },
+      { key: 'discrete mathematics', name: 'Discrete Math' },
+      { key: 'network security', name: 'Network Security' },
+      { key: 'threat', name: 'Threat Awareness' },
+      { key: 'artificial intelligence', name: 'Artificial Intelligence' },
+      { key: 'ai', name: 'AI Concepts' },
+      { key: 'prompt engineering', name: 'Prompt Engineering' },
+      { key: 'data analytics', name: 'Data Analytics' },
+      { key: 'nlp', name: 'NLP' }
+    ];
+
+    document.getElementById('load-sample-resume-btn').addEventListener('click', () => {
+      document.getElementById('resume-text-input').value = sampleResume;
+      analyzeResume();
+    });
+
+    document.getElementById('validate-resume-btn').addEventListener('click', analyzeResume);
+
+    function analyzeResume() {
+      const text = document.getElementById('resume-text-input').value.trim();
+      if (!text) {
+        alert('Please paste some resume text first!');
+        return;
+      }
+
+      const textLower = text.toLowerCase();
+
+      // 1. Detect Sections via Regex
+      const sectionKeywords = [
+        { label: 'Education', regex: /(education|school|university|academic|coursework)/i },
+        { label: 'Experience', regex: /(experience|employment|work|intern|internship)/i },
+        { label: 'Projects', regex: /(projects|academic projects|academic portfolio)/i },
+        { label: 'Skills', regex: /(skills|core skills|technologies|proficiencies)/i }
+      ];
+
+      let sectionsFound = [];
+      sectionKeywords.forEach(sec => {
+        if (sec.regex.test(textLower)) {
+          sectionsFound.push(sec.label);
+        }
+      });
+
+      // 2. Extracted Skills/Keywords
+      let extractedSkills = [];
+      vocabDictionary.forEach(v => {
+        if (textLower.includes(v.key)) {
+          extractedSkills.push(v.name);
+        }
+      });
+
+      // 3. Score Calculations
+      let score = 30; // base score
+
+      // Adding sections score (max 30 points)
+      score += sectionsFound.length * 7.5;
+
+      // Adding keywords score (max 30 points)
+      const keywordPoints = Math.min(extractedSkills.length * 3, 30);
+      score += keywordPoints;
+
+      // Length optimization score (max 10 points)
+      const wordsCount = text.split(/\s+/).length;
+      if (wordsCount >= 150 && wordsCount <= 500) {
+        score += 10;
+      } else if (wordsCount > 500) {
+        score += 5;
+      }
+
+      score = Math.round(score);
+
+      // 4. Update UI Circle Progress
+      const fill = document.getElementById('score-circle-fill');
+      const offset = 251.2 - (251.2 * score) / 100;
+      fill.style.strokeDashoffset = offset;
+      document.getElementById('score-val-text').textContent = score;
+
+      // Labels and status updates
+      const labelText = document.getElementById('score-label-text');
+      const descText = document.getElementById('score-desc-text');
+      if (score >= 80) {
+        labelText.textContent = 'Excellent Layout';
+        descText.textContent = 'High keyword density and clear structural sectors discovered.';
+      } else if (score >= 60) {
+        labelText.textContent = 'Good Standing';
+        descText.textContent = 'Solid baseline. Add more targeted academic keywords to increase score.';
+      } else {
+        labelText.textContent = 'Needs Focus';
+        descText.textContent = 'Essential structural sections or keywords are missing from this block.';
+      }
+
+      // Render tags
+      const tagContainer = document.getElementById('skills-tag-container');
+      tagContainer.innerHTML = '';
+      if (extractedSkills.length === 0) {
+        tagContainer.innerHTML = '<span style="color:var(--text-light); font-size:0.85rem;">No target keywords detected.</span>';
+      } else {
+        extractedSkills.forEach(s => {
+          const chip = document.createElement('span');
+          chip.className = 'skill-chip';
+          chip.textContent = s;
+          tagContainer.appendChild(chip);
+        });
+      }
+
+      // Generate Recommendations
+      const suggestionContainer = document.getElementById('suggestion-container');
+      suggestionContainer.innerHTML = '';
+
+      const checklistItems = [];
+
+      sectionKeywords.forEach(sec => {
+        const found = sectionsFound.includes(sec.label);
+        checklistItems.push({
+          type: found ? 'success' : 'warning',
+          bullet: found ? '✓' : '!',
+          text: found ? `Section "${sec.label}" is present.` : `Missing clear "${sec.label}" section header.`
+        });
+      });
+
+      const hasDB = textLower.includes('dbms') || textLower.includes('sql') || textLower.includes('database');
+      checklistItems.push({
+        type: hasDB ? 'success' : 'warning',
+        bullet: hasDB ? '✓' : '!',
+        text: hasDB ? 'Database vocabulary detected.' : 'Include SQL or DBMS keywords for technical screening alignment.'
+      });
+
+      const hasGit = textLower.includes('git') || textLower.includes('github');
+      checklistItems.push({
+        type: hasGit ? 'success' : 'warning',
+        bullet: hasGit ? '✓' : '!',
+        text: hasGit ? 'Version control keywords present.' : 'Mention Git or GitHub to highlight engineering collaboration.'
+      });
+
+      checklistItems.slice(0, 5).forEach(item => {
+        const card = document.createElement('div');
+        card.className = `suggestion-item ${item.type}`;
+        card.innerHTML = `
+          <span class="suggestion-bullet ${item.type === 'success' ? 'bullet-success' : 'bullet-warning'}">${item.bullet}</span>
+          <span class="suggestion-text">${item.text}</span>
+        `;
+        suggestionContainer.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>

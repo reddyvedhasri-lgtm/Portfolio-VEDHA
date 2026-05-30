@@ -1,0 +1,11 @@
+{
+  "rewrites": [
+    { "source": "/vision",                   "destination": "/vision/index.html" },
+    { "source": "/projects/sudoku",          "destination": "/projects/sudoku/index.html" },
+    { "source": "/projects/snake",           "destination": "/projects/snake/index.html" },
+    { "source": "/projects/sales-dashboard", "destination": "/projects/sales-dashboard/index.html" },
+    { "source": "/projects/data-analytics",  "destination": "/projects/data-analytics/index.html" },
+    { "source": "/projects/tictactoe",       "destination": "/projects/tictactoe/index.html" },
+    { "source": "/projects/resume-validator","destination": "/projects/resume-validator/index.html" }
+  ]
+}

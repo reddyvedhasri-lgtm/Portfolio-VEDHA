@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Analytics Studio | Vedha Sri Reddy</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    .project-container {
+      max-width: 1100px;
+      margin: 120px auto 60px;
+      padding: 0 1.5rem;
+    }
+
+    .back-btn {
+      position: fixed;
+      top: 2rem;
+      left: 2rem;
+      background: var(--glass-bg);
+      border: var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      padding: 0.6rem 1.4rem;
+      border-radius: 30px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      z-index: 1001;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: var(--transition-smooth);
+    }
+
+    .back-btn:hover {
+      background: var(--glass-bg-hover);
+      transform: translateX(-4px);
+    }
+
+    /* Grid Layout for Analytics Tool */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Drag Drop Container */
+    .upload-zone {
+      border: 2px dashed rgba(139, 92, 246, 0.3);
+      background: rgba(255, 255, 255, 0.4);
+      padding: 3rem 2rem;
+      text-align: center;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      margin-bottom: 2rem;
+    }
+
+    .upload-zone:hover, .upload-zone.dragover {
+      border-color: var(--color-sky);
+      background: rgba(192, 132, 252, 0.05);
+    }
+
+    .upload-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    /* Hide File Input */
+    #csv-file-input {
+      display: none;
+    }
+
+    /* Preview Table container */
+    .preview-box {
+      overflow-x: auto;
+      max-height: 250px;
+      margin-bottom: 2rem;
+      border-radius: 12px;
+      border: 1px solid rgba(139, 92, 246, 0.1);
+    }
+
+    .preview-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      background: #fff;
+    }
+
+    .preview-table th {
+      background: rgba(139, 92, 246, 0.05);
+      color: var(--text-main);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+    }
+
+    .preview-table td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+      color: var(--text-muted);
+    }
+
+    /* Studio Card Elements */
+    .studio-card {
+      padding: 2rem;
+    }
+
+    .studio-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      color: var(--text-main);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.08);
+      padding-bottom: 0.5rem;
+    }
+
+    /* Stats display list */
+    .stat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed rgba(0,0,0,0.05);
+      padding-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .stat-label {
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-weight: 700;
+      color: var(--color-sky);
+    }
+
+    /* Data cleaner items */
+    .cleaning-bar {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .analysis-selectors {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .selector-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .chart-box {
+      height: 250px;
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Orbs -->
+  <div class="bg-canvas">
+    <div class="bg-grid"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+  </div>
+
+  <a href="../../#projects" class="back-btn">← Back to Portfolio</a>
+
+  <div class="project-container">
+    
+    <div class="section-header" style="margin-bottom: 2rem;">
+      <span class="subtitle">Cloud Analytics</span>
+      <h2 class="title">Data Analytics Studio</h2>
+    </div>
+
+    <!-- Drag & Drop Upload Zone -->
+    <div class="upload-zone" id="drop-zone">
+      <span class="upload-icon">📂</span>
+      <h3 style="font-family: var(--font-heading); font-weight:800; font-size:1.4rem; margin-bottom:0.5rem;">Upload Your Dataset</h3>
+      <p style="color: var(--text-light); margin-bottom:1.5rem;">Drag and drop any CSV file here, or click to choose a file</p>
+      
+      <div style="display:flex; justify-content:center; gap:1rem;">
+        <button class="btn btn-primary" onclick="document.getElementById('csv-file-input').click()">Browse Files</button>
+        <button class="btn btn-secondary" id="load-sample-btn">Load Sample Dataset</button>
+      </div>
+      <input type="file" id="csv-file-input" accept=".csv">
+    </div>
+
+    <!-- Main Workspace (Hidden by default until data is parsed) -->
+    <div id="studio-workspace" style="display: none;">
+      
+      <!-- Table preview -->
+      <div class="glass-card studio-card" style="margin-bottom: 2rem;">
+        <h3>Dataset Preview (Top 5 Rows)</h3>
+        <div class="preview-box">
+          <table class="preview-table" id="data-preview-table">
+            <!-- Headers and rows parsed dynamically -->
+          </table>
+        </div>
+        
+        <div class="cleaning-bar">
+          <button class="btn btn-primary" id="clean-data-btn">Run Data Cleansing</button>
+          <button class="btn btn-secondary" id="download-report-btn">Download PDF/Text Summary</button>
+        </div>
+      </div>
+
+      <!-- Studio Row 1 -->
+      <div class="studio-grid">
+        
+        <!-- Summary metrics -->
+        <div class="glass-card studio-card">
+          <h3>Statistical Summary</h3>
+          <div class="stat-list" id="stat-summary-list">
+            <!-- Summary indices -->
+          </div>
+        </div>
+
+        <!-- Missing values & Quality -->
+        <div class="glass-card studio-card">
+          <h3>Missing Value Matrix</h3>
+          <div class="stat-list" id="missing-val-list">
+            <!-- Missing count lists -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Studio Row 2 -->
+      <div class="studio-grid">
+        
+        <!-- Correlation widget -->
+        <div class="glass-card studio-card">
+          <h3>Correlation Scatter Plot</h3>
+          <div class="analysis-selectors">
+            <div class="selector-group">
+              <label style="font-weight:700; font-size:0.85rem; color:var(--text-light)">Variable X:</label>
+              <select class="filter-select" id="var-x-select"></select>
+            </div>
+            <div class="selector-group">
+              <label style="font-weight:700; font-size:0.85rem; color:var(--text-light)">Variable Y:</label>
+              <select class="filter-select" id="var-y-select"></select>
+            </div>
+          </div>
+          
+          <div style="font-weight:700; font-size:0.95rem; margin-bottom:1rem;" id="correlation-value-text">
+            Pearson Correlation Coefficient: <span style="color:var(--color-lavender)">0.00</span>
+          </div>
+
+          <div class="chart-box">
+            <canvas id="scatterChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Trend matrix -->
+        <div class="glass-card studio-card">
+          <h3>Data Distribution Trend</h3>
+          <div class="selector-group" style="margin-bottom: 1.5rem;">
+            <label style="font-weight:700; font-size:0.85rem; color:var(--text-light)">Target Variable:</label>
+            <select class="filter-select" id="trend-var-select"></select>
+          </div>
+          <div class="chart-box">
+            <canvas id="trendChart"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- PapaParse for Parsing, Chart.js for Mapping -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    let parsedData = [];
+    let headers = [];
+    let numericHeaders = [];
+    let scatterChartInstance = null;
+    let trendChartInstance = null;
+
+    // Hardcoded high-fidelity CSV dataset representing standard analytics summary
+    const sampleCSVText = `Day,Advertising Spend,Website Hits,Conversions,Profit
+Monday,120,1200,42,1600
+Tuesday,150,1450,56,2100
+Wednesday,110,950,,1200
+Thursday,180,1800,75,2900
+Friday,210,1950,90,3200
+Saturday,90,1100,38,1500
+Sunday,80,850,28,950`;
+
+    // Dropzone upload binding
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('csv-file-input');
+
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('dragover');
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('dragover');
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      const file = e.dataTransfer.files[0];
+      if (file && file.name.endsWith('.csv')) {
+        parseCSVFile(file);
+      } else {
+        alert('Please drop a valid .csv file.');
+      }
+    });
+
+    dropZone.addEventListener('click', (e) => {
+      if (e.target.tagName !== 'BUTTON') {
+        fileInput.click();
+      }
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) parseCSVFile(file);
+    });
+
+    document.getElementById('load-sample-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      parseCSVText(sampleCSVText);
+    });
+
+    function parseCSVFile(file) {
+      Papa.parse(file, {
+        complete: function(results) {
+          processParsedData(results.data);
+        },
+        header: false,
+        skipEmptyLines: true
+      });
+    }
+
+    function parseCSVText(text) {
+      Papa.parse(text, {
+        complete: function(results) {
+          processParsedData(results.data);
+        },
+        header: false,
+        skipEmptyLines: true
+      });
+    }
+
+    function processParsedData(data) {
+      if (data.length < 2) {
+        alert('CSV must contain at least a header row and one data row.');
+        return;
+      }
+      
+      headers = data[0];
+      parsedData = data.slice(1);
+      
+      // Clean indices & discover numeric columns
+      discoverNumericColumns();
+      
+      document.getElementById('drop-zone').style.display = 'none';
+      document.getElementById('studio-workspace').style.display = 'block';
+      
+      renderPreviewTable();
+      computeAnalytics();
+      populateDropdowns();
+      drawCharts();
+    }
+
+    function discoverNumericColumns() {
+      numericHeaders = [];
+      headers.forEach((h, colIdx) => {
+        let isNumeric = true;
+        let numbersCount = 0;
+        parsedData.forEach(row => {
+          const val = row[colIdx];
+          if (val !== undefined && val !== '') {
+            if (isNaN(Number(val))) {
+              isNumeric = false;
+            } else {
+              numbersCount++;
+            }
+          }
+        });
+        if (isNumeric && numbersCount > 0) {
+          numericHeaders.push({ name: h, index: colIdx });
+        }
+      });
+    }
+
+    function renderPreviewTable() {
+      const table = document.getElementById('data-preview-table');
+      table.innerHTML = '';
+
+      // Render Head
+      const thead = document.createElement('thead');
+      const trHead = document.createElement('tr');
+      headers.forEach(h => {
+        const th = document.createElement('th');
+        th.textContent = h;
+        trHead.appendChild(th);
+      });
+      thead.appendChild(trHead);
+      table.appendChild(thead);
+
+      // Render top 5 rows
+      const tbody = document.createElement('tbody');
+      const rowsToShow = parsedData.slice(0, 5);
+      rowsToShow.forEach(row => {
+        const tr = document.createElement('tr');
+        headers.forEach((_, idx) => {
+          const td = document.createElement('td');
+          td.textContent = row[idx] !== undefined ? row[idx] : '';
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+    }
+
+    function computeAnalytics() {
+      // Missing value statistics
+      const missingList = document.getElementById('missing-val-list');
+      missingList.innerHTML = '';
+      
+      headers.forEach((h, colIdx) => {
+        let missingCount = 0;
+        parsedData.forEach(row => {
+          if (row[colIdx] === undefined || row[colIdx] === '') {
+            missingCount++;
+          }
+        });
+        const percent = ((missingCount / parsedData.length) * 100).toFixed(0);
+        
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'stat-row';
+        rowDiv.innerHTML = `<span class="stat-label">${h}</span><span class="stat-value" style="color: ${missingCount > 0 ? 'var(--color-peach)' : '#10b981'}">${missingCount} Nulls (${percent}%)</span>`;
+        missingList.appendChild(rowDiv);
+      });
+
+      // Stats Summary
+      const summaryList = document.getElementById('stat-summary-list');
+      summaryList.innerHTML = '';
+      
+      if (numericHeaders.length === 0) {
+        summaryList.innerHTML = '<p style="color:var(--text-light)">No numerical column detected for summaries.</p>';
+        return;
+      }
+
+      numericHeaders.forEach(col => {
+        let vals = [];
+        parsedData.forEach(row => {
+          const val = row[col.index];
+          if (val !== undefined && val !== '' && !isNaN(Number(val))) {
+            vals.push(Number(val));
+          }
+        });
+        
+        if (vals.length === 0) return;
+        
+        vals.sort((a,b) => a-b);
+        const mean = (vals.reduce((a,b)=>a+b, 0) / vals.length).toFixed(2);
+        const median = vals[Math.floor(vals.length / 2)];
+        const min = vals[0];
+        const max = vals[vals.length - 1];
+
+        const cardDetail = document.createElement('div');
+        cardDetail.style.marginBottom = '1.5rem';
+        cardDetail.innerHTML = `
+          <h4 style="font-family:var(--font-heading); font-size:1.05rem; font-weight:700; color:var(--text-main); margin-bottom:0.4rem;">${col.name}</h4>
+          <div class="stat-list">
+            <div class="stat-row"><span class="stat-label">Average Mean</span><span class="stat-value">${mean}</span></div>
+            <div class="stat-row"><span class="stat-label">Median Value</span><span class="stat-value">${median}</span></div>
+            <div class="stat-row"><span class="stat-label">Min / Max Range</span><span class="stat-value">${min} - ${max}</span></div>
+          </div>
+        `;
+        summaryList.appendChild(cardDetail);
+      });
+    }
+
+    function populateDropdowns() {
+      const selectX = document.getElementById('var-x-select');
+      const selectY = document.getElementById('var-y-select');
+      const selectTrend = document.getElementById('trend-var-select');
+
+      selectX.innerHTML = '';
+      selectY.innerHTML = '';
+      selectTrend.innerHTML = '';
+
+      numericHeaders.forEach((col, idx) => {
+        // Pop X and Y
+        const optX = document.createElement('option');
+        optX.value = col.index;
+        optX.textContent = col.name;
+        selectX.appendChild(optX);
+
+        const optY = document.createElement('option');
+        optY.value = col.index;
+        optY.textContent = col.name;
+        if (idx === 1 || numericHeaders.length === 1) optY.selected = true;
+        selectY.appendChild(optY);
+
+        // Pop Trend
+        const optT = document.createElement('option');
+        optT.value = col.index;
+        optT.textContent = col.name;
+        selectTrend.appendChild(optT);
+      });
+    }
+
+    // Basic Pearson Correlation calculation
+    function calculatePearson(xIdx, yIdx) {
+      let xVals = [];
+      let yVals = [];
+      parsedData.forEach(row => {
+        const x = row[xIdx];
+        const y = row[yIdx];
+        if (x !== undefined && x !== '' && !isNaN(Number(x)) &&
+            y !== undefined && y !== '' && !isNaN(Number(y))) {
+          xVals.push(Number(x));
+          yVals.push(Number(y));
+        }
+      });
+
+      if (xVals.length === 0) return 0;
+
+      const n = xVals.length;
+      const sumX = xVals.reduce((a,b)=>a+b, 0);
+      const sumY = yVals.reduce((a,b)=>a+b, 0);
+      const sumXSqr = xVals.reduce((a,b)=>a+b*b, 0);
+      const sumYSqr = yVals.reduce((a,b)=>a+b*b, 0);
+      const sumXY = xVals.reduce((sum, x, i) => sum + x * yVals[i], 0);
+
+      const num = n * sumXY - sumX * sumY;
+      const den = Math.sqrt((n * sumXSqr - sumX * sumX) * (n * sumYSqr - sumY * sumY));
+      
+      if (den === 0) return 0;
+      return (num / den).toFixed(3);
+    }
+
+    function drawCharts() {
+      const selectX = document.getElementById('var-x-select');
+      const selectY = document.getElementById('var-y-select');
+      const selectTrend = document.getElementById('trend-var-select');
+
+      if (numericHeaders.length === 0) return;
+
+      const xIdx = parseInt(selectX.value, 10);
+      const yIdx = parseInt(selectY.value, 10);
+      const tIdx = parseInt(selectTrend.value, 10);
+
+      // Gather Scatter Points
+      let scatterPoints = [];
+      parsedData.forEach(row => {
+        const x = row[xIdx];
+        const y = row[yIdx];
+        if (x !== undefined && y !== undefined && !isNaN(Number(x)) && !isNaN(Number(y))) {
+          scatterPoints.push({ x: Number(x), y: Number(y) });
+        }
+      });
+
+      // Calculate Pearson
+      const rVal = calculatePearson(xIdx, yIdx);
+      document.querySelector('#correlation-value-text span').textContent = rVal;
+
+      // Draw Scatter
+      if (scatterChartInstance) scatterChartInstance.destroy();
+      const scatterCtx = document.getElementById('scatterChart').getContext('2d');
+      scatterChartInstance = new Chart(scatterCtx, {
+        type: 'scatter',
+        data: {
+          datasets: [{
+            label: 'Values',
+            data: scatterPoints,
+            backgroundColor: '#8b5cf6'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { color: 'rgba(139, 92, 246, 0.03)' }, title: { display: true, text: headers[xIdx] } },
+            y: { grid: { color: 'rgba(139, 92, 246, 0.03)' }, title: { display: true, text: headers[yIdx] } }
+          }
+        }
+      });
+
+      // Draw Distribution/Line Trend
+      let trendData = [];
+      parsedData.forEach(row => {
+        const val = row[tIdx];
+        if (val !== undefined && !isNaN(Number(val))) {
+          trendData.push(Number(val));
+        }
+      });
+
+      if (trendChartInstance) trendChartInstance.destroy();
+      const trendCtx = document.getElementById('trendChart').getContext('2d');
+      trendChartInstance = new Chart(trendCtx, {
+        type: 'line',
+        data: {
+          labels: trendData.map((_, i) => `Row ${i + 1}`),
+          datasets: [{
+            label: headers[tIdx],
+            data: trendData,
+            borderColor: '#c084fc',
+            backgroundColor: 'rgba(192, 132, 252, 0.05)',
+            borderWidth: 2.5,
+            fill: true,
+            tension: 0.3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false } },
+            y: { grid: { color: 'rgba(139, 92, 246, 0.03)' } }
+          }
+        }
+      });
+    }
+
+    // Action clean data
+    document.getElementById('clean-data-btn').addEventListener('click', () => {
+      // Simulated cleansing: trim spaces, fill null values with averages for numeric columns
+      numericHeaders.forEach(col => {
+        let vals = [];
+        parsedData.forEach(row => {
+          const val = row[col.index];
+          if (val !== undefined && val !== '' && !isNaN(Number(val))) {
+            vals.push(Number(val));
+          }
+        });
+        if (vals.length === 0) return;
+        const mean = vals.reduce((a,b)=>a+b, 0) / vals.length;
+        
+        // Fill null values
+        parsedData.forEach(row => {
+          if (row[col.index] === undefined || row[col.index] === '') {
+            row[col.index] = mean.toFixed(2);
+          }
+        });
+      });
+
+      alert('All missing numerical values filled with column average mean!');
+      renderPreviewTable();
+      computeAnalytics();
+      drawCharts();
+    });
+
+    // Download text reports
+    document.getElementById('download-report-btn').addEventListener('click', () => {
+      let reportText = `=================================================\n`;
+      reportText += `DATA ANALYTICS STUDIO SUMMARY REPORT\n`;
+      reportText += `=================================================\n\n`;
+      reportText += `Dataset Dimensions: ${parsedData.length} rows, ${headers.length} columns\n\n`;
+      
+      reportText += `COLUMN DICTIONARY:\n`;
+      headers.forEach((h, idx) => {
+        reportText += ` - [Col ${idx}] ${h}\n`;
+      });
+      reportText += `\n`;
+
+      reportText += `STATISTICAL SUMMARIES:\n`;
+      numericHeaders.forEach(col => {
+        let vals = [];
+        parsedData.forEach(row => {
+          const val = row[col.index];
+          if (val !== undefined && val !== '' && !isNaN(Number(val))) {
+            vals.push(Number(val));
+          }
+        });
+        if (vals.length === 0) return;
+        vals.sort((a,b)=>a-b);
+        const mean = (vals.reduce((a,b)=>a+b, 0) / vals.length).toFixed(2);
+        const min = vals[0];
+        const max = vals[vals.length - 1];
+        reportText += ` - ${col.name}: Mean = ${mean}, Min = ${min}, Max = ${max}\n`;
+      });
+      reportText += `\nReport generated by Data Analytics Studio on May 30, 2026.\n`;
+
+      const blob = new Blob([reportText], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'data_summary_report.txt';
+      link.click();
+    });
+
+    // Select triggers
+    document.getElementById('var-x-select').addEventListener('change', drawCharts);
+    document.getElementById('var-y-select').addEventListener('change', drawCharts);
+    document.getElementById('trend-var-select').addEventListener('change', drawCharts);
+  </script>
+</body>
+</html>

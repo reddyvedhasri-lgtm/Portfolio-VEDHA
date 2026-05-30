@@ -1,0 +1,16 @@
+{
+  "name": "vedha-sri-reddy-portfolio",
+  "version": "1.0.0",
+  "description": "Premium personal portfolio website for Vedha Sri Reddy",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y http-server -p 3000 -c-1",
+    "start": "npx -y http-server -p 3000 -c-1"
+  },
+  "keywords": [
+    "portfolio",
+    "personal-website"
+  ],
+  "author": "Vedha Sri Reddy",
+  "license": "ISC"
+}

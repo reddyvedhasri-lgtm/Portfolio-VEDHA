@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>Vedha Sri Reddy | Computer Science Portfolio</title>
+  <meta name="description" content="Professional portfolio of Vedha Sri Reddy, a Computer Science Engineering student specializing in Software Development, Data Analytics, Cybersecurity, and AI.">
+  <meta name="author" content="Vedha Sri Reddy">
+  <meta name="keywords" content="Vedha Sri Reddy, Computer Science student, Software Developer, Data Analytics, Cybersecurity, AI Engineering, Portfolio website, linear stripe design">
+  
+  <!-- Styling Sheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Page Loading Animation -->
+  <div class="page-loader" id="page-loader">
+    <div class="loader-logo">VEDHA.</div>
+    <div class="loader-bar"></div>
+  </div>
+
+  <!-- Floating Background Elements Container -->
+  <div class="floating-elements" id="floating-elements"></div>
+
+
+  <!-- Premium Animated Canvas Background -->
+  <div class="bg-canvas">
+    <div class="bg-grid"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="header-nav" id="main-header">
+    <div class="container">
+      <nav class="nav-container">
+        <a href="#home" class="logo">
+          VEDHA<span class="logo-dot"></span>
+        </a>
+        
+        <div class="menu-toggle" id="mobile-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="/vision" class="nav-link">Vision Dashboard</a></li>
+          <li><a href="#achievements" class="nav-link">Achievements & Certifications</a></li>
+          <li><a href="#home" class="nav-link nav-contact-mobile" onclick="setTimeout(()=>document.getElementById('contact-section').scrollIntoView({behavior:'smooth'}), 100)">Contact</a></li>
+        </ul>
+        <a href="#home" class="nav-contact-btn" onclick="setTimeout(()=>document.getElementById('contact-section').scrollIntoView({behavior:'smooth'}), 100)">
+          Get In Touch
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       HOME PAGE VIEW
+       ========================================== -->
+  <main class="page-view active-view" id="home">
+    
+    <!-- Hero Section -->
+    <section class="hero-sec">
+      <div class="container">
+        <div class="hero-grid">
+          
+          <!-- Hero Intro Content -->
+          <div class="hero-content">
+            <div class="badge-intro reveal">
+              <span class="badge-intro-dot"></span>
+              <span>Available for Opportunities</span>
+            </div>
+            
+            <h1 class="reveal delay-100">
+              Hi, I'm <br><span class="gradient-name">Vedha Sri Reddy</span>
+            </h1>
+            
+            <div class="hero-subtitle reveal delay-200">
+              Computer Science Engineering Student
+            </div>
+            
+            <div class="ticker-wrapper reveal delay-300">
+              <div class="ticker-text">
+                <span class="ticker-item">Software Development Enthusiast</span>
+                <span class="ticker-item">Data Analytics Learner</span>
+                <span class="ticker-item">AI Explorer</span>
+                <span class="ticker-item">Problem Solver</span>
+                <span class="ticker-item">Technology Innovator</span>
+              </div>
+            </div>
+            
+            <p class="hero-desc reveal delay-400">
+              Designing and building refined digital systems. Focused on developing smart applications, uncovering insights through data, and securing digital environments.
+            </p>
+            
+            <div class="hero-actions reveal delay-500">
+              <a href="#projects" class="btn btn-primary">
+                View Projects
+                <span class="btn-icon">→</span>
+              </a>
+              <a href="#home" class="btn btn-secondary" onclick="setTimeout(()=>document.getElementById('journey-section').scrollIntoView({behavior:'smooth'}), 200)">
+                Explore Journey
+              </a>
+            </div>
+          </div>
+
+          <!-- Premium Interactive Graphic Profile Placeholder -->
+          <div class="hero-image-container reveal">
+            <div class="profile-avatar-wrapper">
+              <div class="avatar-ring"></div>
+              <div class="pulse-glow"></div>
+              <div class="avatar-gradient-bg">
+                <!-- Premium Vector Graphics Portrait Avatar -->
+                <svg class="profile-svg-placeholder" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Abstract Floating Shapes -->
+                  <circle cx="100" cy="100" r="70" fill="url(#avatar-grad-1)" opacity="0.3"/>
+                  <circle cx="80" cy="90" r="50" fill="url(#avatar-grad-2)" opacity="0.4" style="mix-blend-mode: overlay;"/>
+                  
+                  <!-- Abstract Digital Geometrics -->
+                  <g filter="url(#avatar-shadow)">
+                    <!-- Translucent Glass Head Shield -->
+                    <rect x="65" y="55" width="70" height="70" rx="35" fill="rgba(255, 255, 255, 0.45)" stroke="rgba(255, 255, 255, 0.6)" stroke-width="2"/>
+                    <!-- Shoulders -->
+                    <path d="M40 160C40 135 60 120 100 120C140 120 160 135 160 160" stroke="rgba(255, 255, 255, 0.65)" stroke-width="4" stroke-linecap="round" fill="rgba(255, 255, 255, 0.2)"/>
+                    <circle cx="100" cy="85" r="22" fill="#fff" opacity="0.9"/>
+                  </g>
+                  
+                  <!-- Floating Glowing Orbs -->
+                  <circle cx="65" cy="70" r="6" fill="#8b5cf6" filter="url(#glow-filter)"/>
+                  <circle cx="140" cy="120" r="8" fill="#ffb0a0" filter="url(#glow-filter)"/>
+                  <circle cx="130" cy="65" r="5" fill="#f97316" filter="url(#glow-filter)"/>
+
+                  <defs>
+                    <linearGradient id="avatar-grad-1" x1="30" y1="30" x2="170" y2="170" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#8b5cf6"/>
+                      <stop offset="1" stop-color="#c084fc"/>
+                    </linearGradient>
+                    <linearGradient id="avatar-grad-2" x1="150" y1="40" x2="50" y2="140" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#f97316"/>
+                      <stop offset="1" stop-color="#ec4899"/>
+                    </linearGradient>
+                    <filter id="avatar-shadow" x="30" y="45" width="140" height="130" filterUnits="userSpaceOnUse">
+                      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="rgba(139, 92, 246, 0.15)"/>
+                    </filter>
+                    <filter id="glow-filter" x="0" y="0" width="200" height="200" filterUnits="userSpaceOnUse">
+                      <feGaussianBlur stdDeviation="3" result="blur"/>
+                      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                    </filter>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      
+      <!-- Scroll Indicator -->
+      <div class="scroll-indicator" onclick="document.getElementById('about-section').scrollIntoView({behavior:'smooth'})">
+        <span>Scroll to Explore</span>
+        <div class="mouse">
+          <div class="wheel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about-section">
+      <div class="container">
+        
+        <div class="section-header reveal">
+          <span class="subtitle">About Me</span>
+          <h2 class="title">Turning Curiosity Into Innovation</h2>
+        </div>
+        
+        <div class="about-grid">
+          
+          <div class="reveal">
+            <h3 class="about-intro-title">I combine analytical logic with software engineering to build purposeful technology.</h3>
+            <p class="about-p">
+              I am a Computer Science Engineering student passionate about building impactful digital solutions through technology, creativity, and continuous learning. My interests include Artificial Intelligence, Data Analytics, Cybersecurity, Software Development, and Web Technologies.
+            </p>
+            <p class="about-p">
+              I enjoy solving real-world problems through practical projects, participating in hackathons, and exploring emerging technologies. Through internships, certifications, and collaborative projects, I continuously strengthen my technical skills while developing innovative and user-focused solutions.
+            </p>
+            <p class="about-p">
+              I believe technology should not only be functional but also meaningful, accessible, and capable of creating positive impact.
+            </p>
+          </div>
+
+          <!-- Micro Cards Grid -->
+          <div class="about-showcase-grid">
+            
+            <div class="glass-card about-mini-card reveal delay-100 tilt-card">
+              <div class="mini-card-icon icon-purple">
+                💡
+              </div>
+              <div class="mini-card-info">
+                <h4>Creative Problem Solving</h4>
+                <p>Developing logical algorithms to solve optimization problems and puzzles.</p>
+              </div>
+            </div>
+            
+            <div class="glass-card about-mini-card reveal delay-200 tilt-card">
+              <div class="mini-card-icon icon-sky">
+                📊
+              </div>
+              <div class="mini-card-info">
+                <h4>Data-Driven Decisions</h4>
+                <p>Extracting, visualizing, and translating complex dataset patterns into metrics.</p>
+              </div>
+            </div>
+            
+            <div class="glass-card about-mini-card reveal delay-300 tilt-card">
+              <div class="mini-card-icon icon-peach">
+                🛡️
+              </div>
+              <div class="mini-card-info">
+                <h4>Security First Mindset</h4>
+                <p>Understanding threat dynamics, network structures, and defensive strategies.</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section" id="experience-section">
+      <div class="container">
+        
+        <div class="section-header reveal">
+          <span class="subtitle">Professional Experience</span>
+          <h2 class="title">My Professional Journey</h2>
+        </div>
+
+        <div class="timeline-container">
+          <div class="timeline-line"></div>
+          
+          <!-- Experience Timeline Item -->
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            
+            <div class="timeline-card-wrapper">
+              <div class="glass-card timeline-card tilt-card">
+                <span class="timeline-date">June 2026 - Present</span>
+                <h3>Cybersecurity & AI Intern</h3>
+                <span class="timeline-subtitle">Hands-on Technology Training Program</span>
+                <p>
+                  Participating in an intensive 8-week internship program focused on Artificial Intelligence, Cybersecurity, Large Language Models, AI Tools, Prompt Engineering, Automation, and practical technology integrations. The program emphasizes project architecture development, threat intelligence mitigation, and building context-aware automated solutions.
+                </p>
+              </div>
+            </div>
+            
+            <div class="timeline-spacer"></div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Expertise Section -->
+    <section class="section" id="skills-section">
+      <div class="container">
+        
+        <div class="section-header reveal">
+          <span class="subtitle">Areas of Focus</span>
+          <h2 class="title">Core Expertise</h2>
+        </div>
+
+        <div class="skills-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem;">
+          
+          <!-- Area 1: Systems & Software Development -->
+          <div class="glass-card skill-card reveal tilt-card" style="padding: 2.5rem; display: flex; flex-direction: column; gap: 1rem;">
+            <div class="skill-header" style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+              <div class="skill-icon-box" style="width: 48px; height: 48px; border-radius: 14px; background: rgba(168, 85, 247, 0.08); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--color-lavender);">
+                💻
+              </div>
+              <h3 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; color: var(--text-main);">Software Engineering</h3>
+            </div>
+            <p style="color: var(--text-light); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem;">
+              Designing clean architectures and implementing efficient algorithms with a strong focus on logical complexity.
+            </p>
+            <div class="skills-tag-grid" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <span class="skill-chip">Python</span>
+              <span class="skill-chip">Java</span>
+              <span class="skill-chip">OOP Patterns</span>
+              <span class="skill-chip">Data Structures</span>
+            </div>
+          </div>
+
+          <!-- Area 2: Data & Business Intelligence -->
+          <div class="glass-card skill-card reveal delay-100 tilt-card" style="padding: 2.5rem; display: flex; flex-direction: column; gap: 1rem;">
+            <div class="skill-header" style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+              <div class="skill-icon-box" style="width: 48px; height: 48px; border-radius: 14px; background: rgba(192, 132, 252, 0.08); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--color-sky);">
+                📊
+              </div>
+              <h3 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; color: var(--text-main);">Data & Analytics</h3>
+            </div>
+            <p style="color: var(--text-light); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem;">
+              Transforming complex raw corporate metrics and operational datasets into premium, interactive business intelligence.
+            </p>
+            <div class="skills-tag-grid" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <span class="skill-chip">Chart.js</span>
+              <span class="skill-chip">Statistical Math</span>
+              <span class="skill-chip">Excel Studio</span>
+              <span class="skill-chip">Data Modeling</span>
+            </div>
+          </div>
+
+          <!-- Area 3: Defensive Infrastructures -->
+          <div class="glass-card skill-card reveal delay-200 tilt-card" style="padding: 2.5rem; display: flex; flex-direction: column; gap: 1rem;">
+            <div class="skill-header" style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+              <div class="skill-icon-box" style="width: 48px; height: 48px; border-radius: 14px; background: rgba(255, 176, 160, 0.08); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--color-peach);">
+                🛡️
+              </div>
+              <h3 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; color: var(--text-main);">Cybersecurity</h3>
+            </div>
+            <p style="color: var(--text-light); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem;">
+              Understanding core network infrastructures, mapping defense mechanisms, and practicing digital hygiene controls.
+            </p>
+            <div class="skills-tag-grid" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <span class="skill-chip">Infrastructures</span>
+              <span class="skill-chip">Threat Mitigation</span>
+              <span class="skill-chip">Digital Hygiene</span>
+              <span class="skill-chip">DBMS Operations</span>
+            </div>
+          </div>
+
+          <!-- Area 4: AI & Prompt Orchestration -->
+          <div class="glass-card skill-card reveal delay-300 tilt-card" style="padding: 2.5rem; display: flex; flex-direction: column; gap: 1rem;">
+            <div class="skill-header" style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+              <div class="skill-icon-box" style="width: 48px; height: 48px; border-radius: 14px; background: rgba(244, 114, 182, 0.08); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--color-rose);">
+                🤖
+              </div>
+              <h3 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; color: var(--text-main);">AI & LLM Orchestration</h3>
+            </div>
+            <p style="color: var(--text-light); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem;">
+              Leveraging large language models and developing prompt flows to orchestrate high-level technical automations.
+            </p>
+            <div class="skills-tag-grid" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <span class="skill-chip">Prompt Flows</span>
+              <span class="skill-chip">LLM Operations</span>
+              <span class="skill-chip">NLP Prototyping</span>
+              <span class="skill-chip">Automations</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Learning Journey Section -->
+    <section class="section" id="journey-section">
+      <div class="container">
+        
+        <div class="section-header reveal">
+          <span class="subtitle">Learning Roadmap</span>
+          <h2 class="title">My Continuous Learning Journey</h2>
+        </div>
+
+        <div class="roadmap-container">
+          <!-- Animated Connective Canvas Line for Desktop -->
+          <svg class="roadmap-svg-line" viewBox="0 0 1000 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path id="roadmap-path-1" class="roadmap-path" d="M 60 100 Q 180 30 300 100 T 540 100 T 780 100 T 940 100"/>
+            
+            <defs>
+              <linearGradient id="roadmap-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#8b5cf6"/>
+                <stop offset="50%" stop-color="#c084fc"/>
+                <stop offset="100%" stop-color="#f97316"/>
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <!-- Roadmap Milestones -->
+          <div class="roadmap-nodes">
+            
+            <div class="glass-card roadmap-node-card reveal tilt-card">
+              <div class="node-num">1</div>
+              <h4>Programming Fundamentals</h4>
+              <p>Mastering logic, data structures, and object-oriented concepts via Python & Java.</p>
+            </div>
+            
+            <div class="glass-card roadmap-node-card reveal delay-100 tilt-card">
+              <div class="node-num">2</div>
+              <h4>Exploring Data Analytics</h4>
+              <p>Analyzing datasets using statistics, pandas, and dashboard layouts.</p>
+            </div>
+            
+            <div class="glass-card roadmap-node-card reveal delay-200 tilt-card">
+              <div class="node-num">3</div>
+              <h4>Building Interactive Apps</h4>
+              <p>Constructing responsive frontend layers and logic-heavy desktop puzzle tools.</p>
+            </div>
+            
+            <div class="glass-card roadmap-node-card reveal delay-300 tilt-card">
+              <div class="node-num">4</div>
+              <h4>Participating in Hackathons</h4>
+              <p>Collaborating under intense timelines to design impactful product prototypes.</p>
+            </div>
+
+            <div class="glass-card roadmap-node-card reveal tilt-card">
+              <div class="node-num">5</div>
+              <h4>Technical Certifications</h4>
+              <p>Validating skills in Discrete Math, DBMS, and advanced data paradigms.</p>
+            </div>
+            
+            <div class="glass-card roadmap-node-card reveal delay-100 tilt-card">
+              <div class="node-num">6</div>
+              <h4>Exploring AI Technologies</h4>
+              <p>Experimenting with large language models, NLP concepts, and parsing prototypes.</p>
+            </div>
+            
+            <div class="glass-card roadmap-node-card reveal delay-200 tilt-card">
+              <div class="node-num">7</div>
+              <h4>Cybersecurity Concepts</h4>
+              <p>Learning defensive infrastructures, networking security patterns, and hygiene.</p>
+            </div>
+            
+            <div class="glass-card roadmap-node-card reveal delay-300 tilt-card">
+              <div class="node-num">8</div>
+              <h4>Real-World Projects</h4>
+              <p>Synthesizing systems to solve industry optimization challenges.</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Stats Section -->
+    <section class="section stats-section">
+      <div class="container">
+        <div class="glass-card stats-grid reveal">
+          
+          <div class="stat-item">
+            <div class="stat-number" data-target="6" data-suffix="">0</div>
+            <div class="stat-label">Projects Completed</div>
+          </div>
+          
+          <div class="stat-item">
+            <div class="stat-number" data-target="2" data-suffix="">0</div>
+            <div class="stat-label">Hackathons Attended</div>
+          </div>
+          
+          <div class="stat-item">
+            <div class="stat-number" data-target="5" data-suffix="">0</div>
+            <div class="stat-label">Certificates Earned</div>
+          </div>
+          
+          <div class="stat-item">
+            <div class="stat-number" data-target="15" data-suffix="+">0</div>
+            <div class="stat-label">Technologies Explored</div>
+          </div>
+          
+          <div class="stat-item">
+            <div class="stat-number" data-target="400" data-suffix="+">0</div>
+            <div class="stat-label">Learning Hours</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Footer Section -->
+    <section class="section contact-sec" id="contact-section">
+      <div class="container">
+        <div class="glass-card contact-card reveal" style="max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.5rem; padding: 3rem 2rem;">
+          <div style="width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, #c084fc, #ffb0a0); display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #fff; box-shadow: 0 10px 25px rgba(192, 132, 252, 0.25);">
+            🤝
+          </div>
+          <h2 style="font-family: var(--font-heading); font-size: 2.2rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.25rem;">Let's Connect</h2>
+          <p style="color: var(--text-light); font-size: 1.05rem; line-height: 1.6; max-width: 440px; margin: 0 auto;">
+            I am always open to exploring technical roles, engineering internships, open-source collaborations, or sharing technological insights. Connect with me directly on LinkedIn.
+          </p>
+          
+          <div style="width: 100%; max-width: 380px; background: rgba(255,255,255,0.4); border: 1px solid rgba(168, 85, 247, 0.1); border-radius: 20px; padding: 1.5rem; display: flex; flex-direction: column; align-items: center; gap: 1.25rem; box-shadow: 0 8px 32px rgba(31, 38, 135, 0.02);">
+            <div style="display: flex; align-items: center; gap: 1rem; text-align: left;">
+              <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--grad-primary); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-weight: 800; color: #fff; font-size: 1.2rem;">
+                VR
+              </div>
+              <div>
+                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 800; color: var(--text-main);">Vedha Sri Reddy</h4>
+                <p style="color: var(--text-light); font-size: 0.85rem; font-weight: 500;">Computer Science Engineering student</p>
+              </div>
+            </div>
+            
+            <a href="https://www.linkedin.com/in/vedha-sri-reddy-908bb237a/" target="_blank" rel="noopener noreferrer" class="contact-link-btn contact-linkedin" style="width: 100%; justify-content: center; background: #0077b5; border: none; color: #fff; font-weight: 700; padding: 0.8rem 1.5rem; border-radius: 30px; display: inline-flex; align-items: center; gap: 0.5rem; transition: var(--transition-smooth); box-shadow: 0 8px 25px rgba(0, 119, 181, 0.25);">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              Connect on LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       PROJECTS PAGE VIEW
+       ========================================== -->
+  <main class="page-view" id="projects">
+    <div class="container">
+      
+      <header class="projects-header">
+        <span class="subtitle" style="text-transform: uppercase; font-family: var(--font-heading); font-weight: 700; background: var(--grad-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">My Portfolio</span>
+        <h2 style="font-family: var(--font-heading); font-size: 3rem; font-weight: 800; color: var(--text-main); margin-top: 0.5rem; letter-spacing: -0.5px;">Featured Systems & Dashboards</h2>
+      </header>
+
+      <!-- Projects Categories Filter -->
+      <div class="projects-filter-bar reveal">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="python">Python</button>
+        <button class="filter-btn" data-filter="analytics">Data & Analytics</button>
+        <button class="filter-btn" data-filter="web">Web Tech</button>
+      </div>
+
+      <!-- Projects Grid Layout -->
+      <div class="projects-grid">
+        
+        <!-- Project 1 -->
+        <a href="/projects/sudoku" class="glass-card project-card reveal tilt-card" data-category="python">
+          <div class="project-thumbnail">
+            <svg class="thumbnail-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="8" width="48" height="48" rx="8" stroke="url(#p1-grad)" stroke-width="3"/>
+              <line x1="24" y1="8" x2="24" y2="56" stroke="rgba(139, 92, 246, 0.2)" stroke-width="2"/>
+              <line x1="40" y1="8" x2="40" y2="56" stroke="rgba(139, 92, 246, 0.2)" stroke-width="2"/>
+              <line x1="8" y1="24" x2="56" y2="24" stroke="rgba(139, 92, 246, 0.2)" stroke-width="2"/>
+              <line x1="8" y1="40" x2="56" y2="40" stroke="rgba(139, 92, 246, 0.2)" stroke-width="2"/>
+              <circle cx="16" cy="16" r="3" fill="#8b5cf6"/>
+              <circle cx="32" cy="32" r="3" fill="#c084fc"/>
+              <circle cx="48" cy="48" r="3" fill="#f97316"/>
+              <defs>
+                <linearGradient id="p1-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8b5cf6"/>
+                  <stop offset="100%" stop-color="#c084fc"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag tag-python">Python Game</span>
+            </div>
+            <h3 class="project-title">Smart Sudoku Puzzle Generator</h3>
+            <p class="project-desc">
+              Developed a Sudoku puzzle generation system capable of generating unique puzzles with multiple difficulty levels. Implemented validation algorithms and logical puzzle-solving techniques to ensure mathematical accuracy and playability.
+            </p>
+            <div class="project-footer">
+              <span class="project-link">
+                Play Game <span class="link-arrow">→</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Project 2 -->
+        <a href="/projects/snake" class="glass-card project-card reveal delay-100 tilt-card" data-category="python">
+          <div class="project-thumbnail">
+            <svg class="thumbnail-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 52 L36 52 A 8 8 0 0 0 44 44 L44 32 A 6 6 0 0 1 50 26 L52 26" stroke="url(#p2-grad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="52" cy="26" r="4" fill="#f97316"/>
+              <circle cx="12" cy="52" r="3" fill="#8b5cf6"/>
+              <defs>
+                <linearGradient id="p2-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ffb0a0"/>
+                  <stop offset="100%" stop-color="#f97316"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag tag-python">Python Game</span>
+            </div>
+            <h3 class="project-title">Snake Game</h3>
+            <p class="project-desc">
+              Built an interactive traditional Snake Game featuring precise frame-rate updates, dynamic coordinate collision detection, increasing difficulty levels, and engaging grid rendering loops.
+            </p>
+            <div class="project-footer">
+              <span class="project-link">
+                Play Game <span class="link-arrow">→</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Project 3 -->
+        <a href="/projects/sales-dashboard" class="glass-card project-card reveal delay-200 tilt-card" data-category="analytics">
+          <div class="project-thumbnail">
+            <svg class="thumbnail-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="40" width="10" height="16" rx="2" fill="#8b5cf6" opacity="0.8"/>
+              <rect x="22" y="24" width="10" height="32" rx="2" fill="#c084fc" opacity="0.8"/>
+              <rect x="36" y="12" width="10" height="44" rx="2" fill="#f97316" opacity="0.8"/>
+              <rect x="50" y="28" width="10" height="28" rx="2" fill="#ec4899" opacity="0.8"/>
+              <path d="M6 34 L18 20 L30 25 L48 8 L58 14" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag tag-python">Python</span>
+              <span class="project-tag tag-analytics">Data Visualization</span>
+            </div>
+            <h3 class="project-title">Sales Analytics Dashboard</h3>
+            <p class="project-desc">
+              Created a data-driven dashboard transforming complex raw corporate operations data into visual summaries and business intelligence reports.
+            </p>
+            <div class="project-features">
+              <h5>Dashboard Features:</h5>
+              <div class="feature-list">
+                <span class="feature-item"><span class="feature-bullet"></span> Revenue Analysis</span>
+                <span class="feature-item"><span class="feature-bullet"></span> Product Performance</span>
+                <span class="feature-item"><span class="feature-bullet"></span> Regional Insights</span>
+                <span class="feature-item"><span class="feature-bullet"></span> Profit Tracking</span>
+              </div>
+            </div>
+            <div class="project-footer">
+              <span class="project-link">
+                Launch Dashboard <span class="link-arrow">→</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Project 4 -->
+        <a href="/projects/data-analytics" class="glass-card project-card reveal tilt-card" data-category="analytics">
+          <div class="project-thumbnail">
+            <svg class="thumbnail-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="22" stroke="url(#p4-grad)" stroke-width="3"/>
+              <circle cx="32" cy="32" r="14" stroke="rgba(192, 132, 252, 0.2)" stroke-width="2"/>
+              <line x1="32" y1="10" x2="32" y2="54" stroke="rgba(139, 92, 246, 0.2)" stroke-width="1.5"/>
+              <line x1="10" y1="32" x2="54" y2="32" stroke="rgba(139, 92, 246, 0.2)" stroke-width="1.5"/>
+              <path d="M22 26 L29 20 L35 28 L43 18" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="p4-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8b5cf6"/>
+                  <stop offset="100%" stop-color="#f97316"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag tag-python">Python</span>
+              <span class="project-tag tag-analytics">Analytics Studio</span>
+            </div>
+            <h3 class="project-title">Data Analytics Studio</h3>
+            <p class="project-desc">
+              Developed an all-in-one desktop analytics tool that helps businesses automate statistical operations, identify anomalies, and export summaries.
+            </p>
+            <div class="project-features">
+              <h5>Analytics Features:</h5>
+              <div class="feature-list">
+                <span class="feature-item"><span class="feature-bullet"></span> Outlier Analysis</span>
+                <span class="feature-item"><span class="feature-bullet"></span> Correlation Matrix</span>
+                <span class="feature-item"><span class="feature-bullet"></span> Trend Tracking</span>
+                <span class="feature-item"><span class="feature-bullet"></span> Export Reports</span>
+              </div>
+            </div>
+            <div class="project-footer">
+              <span class="project-link">
+                Launch Studio <span class="link-arrow">→</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Project 5 -->
+        <a href="/projects/tictactoe" class="glass-card project-card reveal delay-100 tilt-card" data-category="web">
+          <div class="project-thumbnail">
+            <svg class="thumbnail-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="24" y1="10" x2="24" y2="54" stroke="url(#p5-grad)" stroke-width="4" stroke-linecap="round"/>
+              <line x1="40" y1="10" x2="40" y2="54" stroke="url(#p5-grad)" stroke-width="4" stroke-linecap="round"/>
+              <line x1="10" y1="24" x2="54" y2="24" stroke="url(#p5-grad)" stroke-width="4" stroke-linecap="round"/>
+              <line x1="10" y1="40" x2="54" y2="40" stroke="url(#p5-grad)" stroke-width="4" stroke-linecap="round"/>
+              <path d="M12 12 L18 18 M18 12 L12 18" stroke="#8b5cf6" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="48" cy="48" r="4.5" stroke="#f97316" stroke-width="3"/>
+              <defs>
+                <linearGradient id="p5-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop stop-color="#8b5cf6"/>
+                  <stop offset="0.5" stop-color="#ffb0a0"/>
+                  <stop offset="1" stop-color="#f97316"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag tag-web">Web App</span>
+            </div>
+            <h3 class="project-title">Tic Tac Toe Web Application</h3>
+            <p class="project-desc">
+              Designed a responsive browser-based Tic Tac Toe game. Created with CSS grid layout rules, win detection evaluation patterns, local history tracking, and mobile compatibility layouts.
+            </p>
+            <div class="project-footer">
+              <span class="project-link">
+                Play Game <span class="link-arrow">→</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Project 6 -->
+        <a href="/projects/resume-validator" class="glass-card project-card reveal delay-200 tilt-card" data-category="web">
+          <div class="project-thumbnail">
+            <svg class="thumbnail-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="14" y="8" width="36" height="48" rx="4" stroke="url(#p6-grad)" stroke-width="3"/>
+              <line x1="20" y1="20" x2="44" y2="20" stroke="rgba(139, 92, 246, 0.4)" stroke-width="2"/>
+              <line x1="20" y1="30" x2="36" y2="30" stroke="rgba(139, 92, 246, 0.4)" stroke-width="2"/>
+              <line x1="20" y1="40" x2="40" y2="40" stroke="rgba(139, 92, 246, 0.4)" stroke-width="2"/>
+              <path d="M42 42 L52 52 M46 42 A 4 4 0 1 1 38 42 A 4 4 0 1 1 46 42 Z" stroke="#c084fc" stroke-width="2.5"/>
+              <defs>
+                <linearGradient id="p6-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop stop-color="#8b5cf6"/>
+                  <stop offset="1" stop-color="#ec4899"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag tag-web">Product Journey</span>
+            </div>
+            <h3 class="project-title">AI Resume Validation Prototype</h3>
+            <p class="project-desc">
+              A comprehensive product design showcasing modern parsing paradigms, anomaly checking, and a staged engineering integration roadmap.
+            </p>
+            <div class="project-footer">
+              <span class="project-link">
+                Development Journey <span class="link-arrow">→</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+    
+    <!-- Footer Section -->
+    <footer class="footer-text">
+      <div class="container">
+        &copy; 2026 Vedha Sri Reddy. All rights reserved. Designed for professional excellence.
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==========================================
+       ACHIEVEMENTS & CERTIFICATIONS PAGE VIEW
+       ========================================== -->
+  <main class="page-view" id="achievements">
+    
+    <!-- Hackathons Section -->
+    <section class="section" style="padding-top: 140px;">
+      <div class="container">
+        
+        <header class="section-header reveal">
+          <span class="subtitle">Competitive Engineering</span>
+          <h2 class="title">Hackathon Activities</h2>
+        </header>
+
+        <div class="hackathons-wrapper">
+          <div class="hackathons-grid">
+            
+            <!-- Hackathon 1 -->
+            <div class="glass-card hackathon-card reveal tilt-card">
+              <div class="hackathon-header">
+                <div class="badge-hackathon">
+                  <span class="badge-hackathon-icon">🏆</span>
+                  <span>ImpactTech Hackathon</span>
+                </div>
+                <span class="hackathon-role">Team Contributor</span>
+              </div>
+              <h3>Collaborative Solution Design</h3>
+              <p>
+                Worked alongside team members to conceptualize and pitch technological solutions aimed at tackling immediate community and real-world problems. Contributed to flow charts, frontend layouts, and presentation decks.
+              </p>
+            </div>
+
+            <!-- Hackathon 2 -->
+            <div class="glass-card hackathon-card reveal delay-150 tilt-card">
+              <div class="hackathon-header">
+                <div class="badge-hackathon">
+                  <span class="badge-hackathon-icon">💡</span>
+                  <span>AI for Impact Hackathon</span>
+                </div>
+                <span class="hackathon-role">CBIT Participant</span>
+              </div>
+              <h3>Emerging Tech Application</h3>
+              <p>
+                Brainstormed and designed prototypes implementing AI components to streamline societal administration bottlenecks. Focused on creating user flows for accessibility and data transparency.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section class="section" style="padding-bottom: 80px;">
+      <div class="container">
+        
+        <header class="section-header reveal">
+          <span class="subtitle">Academic Validation</span>
+          <h2 class="title">Technical Certifications</h2>
+        </header>
+
+        <div class="certifications-gallery">
+          
+          <!-- Cert 1 -->
+          <div class="glass-card cert-card reveal tilt-card" 
+               data-title="Mathematics for Engineering" 
+               data-provider="Academic Curriculum Validation" 
+               data-desc="Rigorous assessment of calculus, linear algebra matrices, vector optimization and mathematical constructs applied in computing models."
+               data-icon="🧮">
+            <div class="cert-preview-box">
+              <div class="cert-pattern"></div>
+              <div class="cert-badge-icon">🧮</div>
+            </div>
+            <div class="cert-info">
+              <span class="cert-provider">Engineering Core</span>
+              <h3>Mathematics for Engineering</h3>
+              <div class="cert-zoom-indicator">
+                🔍 Click to Inspect details
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 2 -->
+          <div class="glass-card cert-card reveal delay-100 tilt-card" 
+               data-title="Java Programming for Beginners" 
+               data-provider="Foundational Code Academy" 
+               data-desc="Validation of Object-Oriented Programming (OOP) concepts, data structures, inheritance patterns, exception controls, and syntax execution in Java."
+               data-icon="☕">
+            <div class="cert-preview-box">
+              <div class="cert-pattern"></div>
+              <div class="cert-badge-icon">☕</div>
+            </div>
+            <div class="cert-info">
+              <span class="cert-provider">Programming Academy</span>
+              <h3>Java Programming for Beginners</h3>
+              <div class="cert-zoom-indicator">
+                🔍 Click to Inspect details
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 3 -->
+          <div class="glass-card cert-card reveal delay-200 tilt-card" 
+               data-title="Introduction to Discrete Mathematics" 
+               data-provider="Mathematical Sciences Foundation" 
+               data-desc="Evaluation of logical algorithms, set operations, binary graphs, modular math applications, and inductive proof construction."
+               data-icon="📐">
+            <div class="cert-preview-box">
+              <div class="cert-pattern"></div>
+              <div class="cert-badge-icon">📐</div>
+            </div>
+            <div class="cert-info">
+              <span class="cert-provider">Logic & Foundations</span>
+              <h3>Introduction to Discrete Mathematics</h3>
+              <div class="cert-zoom-indicator">
+                🔍 Click to Inspect details
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 4 -->
+          <div class="glass-card cert-card reveal tilt-card" 
+               data-title="Discrete Mathematics A to Z" 
+               data-provider="Advanced Science Certifications" 
+               data-desc="Comprehensive coverage of computational graph theories, probability matrices, combinatorics permutations, Boolean logic, and digital gates."
+               data-icon="⛓️">
+            <div class="cert-preview-box">
+              <div class="cert-pattern"></div>
+              <div class="cert-badge-icon">⛓️</div>
+            </div>
+            <div class="cert-info">
+              <span class="cert-provider">Advanced Math</span>
+              <h3>Discrete Mathematics A to Z</h3>
+              <div class="cert-zoom-indicator">
+                🔍 Click to Inspect details
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 5 -->
+          <div class="glass-card cert-card reveal delay-100 tilt-card" 
+               data-title="DBMS Course – Master Fundamentals and Advanced Concepts" 
+               data-provider="Relational Engineering Board" 
+               data-desc="Advanced mastery of Relational Database Management Systems, SQL querying, transactional schemas, normalization forms (1NF-3NF), indexing optimization, and query plans."
+               data-icon="🗄️">
+            <div class="cert-preview-box">
+              <div class="cert-pattern"></div>
+              <div class="cert-badge-icon">🗄️</div>
+            </div>
+            <div class="cert-info">
+              <span class="cert-provider">Database Systems</span>
+              <h3>DBMS Course – Master Fundamentals</h3>
+              <div class="cert-zoom-indicator">
+                🔍 Click to Inspect details
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox Modal Portal -->
+    <div class="lightbox-modal" id="lightbox-modal">
+      <div class="lightbox-content">
+        <button class="lightbox-close">&times;</button>
+        <div class="lightbox-badge-art">
+          <span class="lightbox-badge-icon-slot">🎓</span>
+        </div>
+        <span class="lightbox-provider">Academic Provider</span>
+        <h3 class="lightbox-title">Certificate Title</h3>
+        <p class="lightbox-desc">Detailed descriptions of the topics validated, modules cleared, and credentials achieved during the program execution.</p>
+        <button class="lightbox-btn" onclick="document.getElementById('lightbox-modal').classList.remove('active'); document.body.style.overflow='auto';">
+          Dismiss Verification
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="footer-text">
+      <div class="container">
+        &copy; 2026 Vedha Sri Reddy. All rights reserved. Designed for professional excellence.
+      </div>
+    </footer>
+  </main>
+
+  <!-- Client-side Routing and Animation Scripts -->
+  <script src="script.js"></script>
+  <script>
+    // Project Category Filtering Logic (Simple and highly performant)
+    document.querySelectorAll('.filter-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        const filter = button.getAttribute('data-filter');
+        
+        // Update active class on filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        
+        // Show/Hide project items based on filter category
+        document.querySelectorAll('.project-card').forEach(card => {
+          const cat = card.getAttribute('data-category');
+          if (filter === 'all' || cat === filter || (filter === 'analytics' && cat === 'analytics') || (filter === 'web' && cat === 'web')) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

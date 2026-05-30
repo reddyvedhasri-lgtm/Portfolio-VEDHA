@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vision Dashboard | Vedha Sri Reddy</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .project-container {
+      max-width: 1100px;
+      margin: 120px auto 60px;
+      padding: 0 1.5rem;
+    }
+
+    .back-btn {
+      position: fixed;
+      top: 2rem;
+      left: 2rem;
+      background: var(--glass-bg);
+      border: var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      padding: 0.6rem 1.4rem;
+      border-radius: 30px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      z-index: 1001;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: var(--transition-smooth);
+    }
+
+    .back-btn:hover {
+      background: var(--glass-bg-hover);
+      transform: translateX(-4px);
+    }
+
+    /* Dashboard Tab Switchers */
+    .vision-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+    }
+
+    .vision-tab-btn {
+      background: var(--glass-bg);
+      border: var(--glass-border);
+      padding: 0.75rem 1.75rem;
+      border-radius: 30px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: var(--glass-shadow);
+      transition: var(--transition-smooth);
+    }
+
+    .vision-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--color-lavender);
+    }
+
+    .vision-tab-btn.active {
+      background: var(--text-main);
+      border-color: var(--text-main);
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(39, 39, 42, 0.2);
+    }
+
+    /* Roadmap Timeline Dashboard Layout */
+    .dashboard-roadmap {
+      position: relative;
+      padding: 2rem 0;
+      min-height: 480px;
+    }
+
+    .dashboard-panel {
+      display: none;
+      animation: tabFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .dashboard-panel.active {
+      display: block;
+    }
+
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(20px); filter: blur(3px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    /* Elegant Timeline Storytelling Track */
+    .story-track {
+      position: relative;
+      margin-left: 2rem;
+      padding-left: 3rem;
+      border-left: 2px solid rgba(168, 85, 247, 0.15);
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    .story-node {
+      position: relative;
+    }
+
+    .story-indicator {
+      position: absolute;
+      left: -4.15rem;
+      top: 0.25rem;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--color-lavender);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      z-index: 2;
+      box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+      transition: var(--transition-bounce);
+    }
+
+    .story-node:hover .story-indicator {
+      transform: scale(1.2);
+      background: var(--color-lavender);
+      color: #fff;
+      box-shadow: 0 0 25px rgba(168, 85, 247, 0.6);
+    }
+
+    .story-card {
+      padding: 2.5rem;
+      background: var(--glass-bg);
+      border: var(--glass-border);
+      border-radius: 20px;
+      box-shadow: var(--glass-shadow);
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .story-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--grad-primary);
+      opacity: 0.7;
+    }
+
+    .story-card:hover {
+      background: var(--glass-bg-hover);
+      border-color: rgba(168, 85, 247, 0.25);
+      box-shadow: var(--glass-shadow-hover);
+      transform: translateX(8px);
+    }
+
+    .story-tag {
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--color-lavender);
+      margin-bottom: 0.5rem;
+      display: inline-block;
+    }
+
+    .story-title {
+      font-family: var(--font-heading);
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.75rem;
+    }
+
+    .story-desc {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    /* Staggered entry */
+    .story-node:nth-child(1) { animation-delay: 0.1s; }
+    .story-node:nth-child(2) { animation-delay: 0.2s; }
+    .story-node:nth-child(3) { animation-delay: 0.3s; }
+    .story-node:nth-child(4) { animation-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+  <!-- Premium Animated Canvas Background -->
+  <div class="bg-canvas">
+    <div class="bg-grid"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+  </div>
+
+  <a href="/#home" class="back-btn">← Back to Portfolio</a>
+
+  <div class="project-container">
+    
+    <div class="section-header" style="margin-bottom: 3.5rem;">
+      <span class="subtitle">Future Aspirations</span>
+      <h2 class="title" style="font-size: 3.2rem; font-weight:800; letter-spacing: -1px;">Vision Dashboard</h2>
+    </div>
+
+    <!-- Interactive Navigation Tabs -->
+    <div class="vision-tabs">
+      <button class="vision-tab-btn active" data-tab="aspirations">🎯 Career Aspirations</button>
+      <button class="vision-tab-btn" data-tab="impact">🚀 Impact Goals</button>
+      <button class="vision-tab-btn" data-tab="growth">🌱 Growth Journey</button>
+      <button class="vision-tab-btn" data-tab="tech">🔮 Future Technology Interests</button>
+    </div>
+
+    <!-- Roadmap timeline container -->
+    <div class="dashboard-roadmap">
+      
+      <!-- Panel 1: Career Aspirations -->
+      <div class="dashboard-panel active" id="panel-aspirations">
+        <div class="story-track">
+          
+          <div class="story-node">
+            <div class="story-indicator">1</div>
+            <div class="story-card">
+              <span class="story-tag">Focus Area</span>
+              <h3 class="story-title">Software Engineer</h3>
+              <p class="story-desc">
+                Engineering high-performance software products by designing logical patterns, scalable code structures, and elegant human-centric user experiences. Emphasizing functional modularity and systems optimization to solve multi-dimensional issues.
+              </p>
+            </div>
+          </div>
+
+          <div class="story-node">
+            <div class="story-indicator">2</div>
+            <div class="story-card">
+              <span class="story-tag">Focus Area</span>
+              <h3 class="story-title">Data Analyst</h3>
+              <p class="story-desc">
+                Uncovering hidden operational indicators, statistical distributions, and predictive indicators within massive corporate datasets. Harnessing the power of business intelligence pipelines and custom analytical dashboards to optimize strategic decisions.
+              </p>
+            </div>
+          </div>
+
+          <div class="story-node">
+            <div class="story-indicator">3</div>
+            <div class="story-card">
+              <span class="story-tag">Focus Area</span>
+              <h3 class="story-title">AI Product Developer</h3>
+              <p class="story-desc">
+                Designing cognitive systems by implementing context-rich semantic matching, large language model orchestrations, and automated prompting flows. Building next-generation products that bridge human intentions and mechanical logic.
+              </p>
+            </div>
+          </div>
+
+          <div class="story-node">
+            <div class="story-indicator">4</div>
+            <div class="story-card">
+              <span class="story-tag">Focus Area</span>
+              <h3 class="story-title">Technology Consultant</h3>
+              <p class="story-desc">
+                Translating sophisticated technology frameworks into actionable corporate blueprints. Partnering with companies to identify digital bottlenecks and architecting custom technological transformations that drive growth and security.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Panel 2: Impact Goals -->
+      <div class="dashboard-panel" id="panel-impact">
+        <div class="story-track">
+          
+          <div class="story-node">
+            <div class="story-indicator">1</div>
+            <div class="story-card">
+              <span class="story-tag">Impact Dimension</span>
+              <h3 class="story-title">Build Meaningful Software Products</h3>
+              <p class="story-desc">
+                Creating digital applications that solve real user friction. Prioritizing elegant user experiences, high-performance speeds, structural accessibility, and functional sustainability across all systems.
+              </p>
+            </div>
+          </div>
+
+          <div class="story-node">
+            <div class="story-indicator">2</div>
+            <div class="story-card">
+              <span class="story-tag">Impact Dimension</span>
+              <h3 class="story-title">Solve Real-World Problems Through Technology</h3>
+              <p class="story-desc">
+                Engineering optimized solutions for actual logistics, coordination, and structural challenges. Replacing outdated manual frameworks with clean automations that enhance community and resource connectivity.
+              </p>
+            </div>
+          </div>
+
+          <div class="story-node">
+            <div class="story-indicator">3</div>
+            <div class="story-card">
+              <span class="story-tag">Impact Dimension</span>
+              <h3 class="story-title">Create AI-Driven Solutions</h3>
+              <p class="story-desc">
+                Harnessing large language models, natural language parsers, and custom intelligence APIs to unlock new capabilities. Creating automated assistants and anomaly validation systems that supercharge human capabilities.
+              </p>
+            </div>
+          </div>
+
+          <div class="story-node">
+            <div class="story-indicator">4</div>
+            <div class="story-card">
+              <span class="story-tag">Impact Dimension</span>
+              <h3 class="story-title">Contribute to Social Impact Initiatives</h3>
+              <p class="story-desc">
+                Leveraging the scale of technology to contribute to public welfare, educational access, and operational transparency. Participating in community hackathons and building open-source prototypes to support non-profit milestones.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Panel 3: Growth Journey -->
+      <div class="dashboard-panel" id="panel-growth">
+        <div class="story-track">
+          
+          <div class="story-node">
+            <div class="story-indicator">1</div>
+            <div class="story-card">
+              <span class="story-tag">Roadmap Phase</span>
+              <h3 class="story-title">Continuous Learning</h3>
+              <p class="story-desc">
+                Cultivating an insatiable curiosity for algorithmic constructs, mathematics, and systems design. Dedicating regular hours to studying emerging paradigms, modern libraries, and architectural frameworks.
+              </p>
+            </div>
+          </div>
+
+          <div class="story-node">
+            <div class="story-indicator">2</div>
+            <div class="story-card">
+              <span class="story-tag">Roadmap Phase</span>
+              <h3 class="story-title">Advanced Technical Expertise</h3>
+              <p class="story-desc">
+                Transitioning foundational computer science knowledge into advanced specialization domains. Designing complex data engines, exploring defensive security networks, and writing clean, test-compliant code bases.
+              </p>
+            </div>
+          </div>
+
+          <div class="story-node">
+            <div class="story-indicator">3</div>
+            <div class="story-card">
+              <span class="story-tag">Roadmap Phase</span>
+              <h3 class="story-title">Global Collaboration</h3>
+              <p class="story-desc">
+                Actively contributing to open source, participating in distributed developer pods, and exchanging technical knowledge across geographic boundaries. Believing that software is built best when built together.
+              </p>
+            </div>
+          </div>
+
+          <div class="story-node">
+            <div class="story-indicator">4</div>
+            <div class="story-card">
+              <span class="story-tag">Roadmap Phase</span>
+              <h3 class="story-title">Innovation & Leadership</h3>
+              <p class="story-desc">
+                Fostering an entrepreneurial mindset to translate conceptual designs into working products. Organizing project pipelines, guiding cross-functional teams, and mentoring new learners.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Panel 4: Future Technology Interests -->
+      <div class="dashboard-panel" id="panel-tech">
+        <div class="story-track">
+          
+          <div class="story-node">
+            <div class="story-indicator">1</div>
+            <div class="story-card">
+              <span class="story-tag">Emerging Tech</span>
+              <h3 class="story-title">Cloud Computing & DevOps</h3>
+              <p class="story-desc">
+                Exploring scalable cloud architectures across AWS, Azure, and GCP platforms. Learning containerization with Docker and Kubernetes, CI/CD pipeline automation, and infrastructure-as-code practices to build resilient, globally distributed applications.
+              </p>
+            </div>
+          </div>
+
+          <div class="story-node">
+            <div class="story-indicator">2</div>
+            <div class="story-card">
+              <span class="story-tag">Emerging Tech</span>
+              <h3 class="story-title">Quantum Computing Awareness</h3>
+              <p class="story-desc">
+                Developing foundational understanding of quantum computing principles, qubits, and quantum algorithms. Tracking advancements in quantum machine learning and cryptography to prepare for the next paradigm shift in computational power.
+              </p>
+            </div>
+          </div>
+
+          <div class="story-node">
+            <div class="story-indicator">3</div>
+            <div class="story-card">
+              <span class="story-tag">Emerging Tech</span>
+              <h3 class="story-title">Blockchain & Web3 Technologies</h3>
+              <p class="story-desc">
+                Investigating decentralized application architectures, smart contract development, and distributed ledger systems. Understanding how blockchain enables trustless transactions, digital asset management, and transparent governance models.
+              </p>
+            </div>
+          </div>
+
+          <div class="story-node">
+            <div class="story-indicator">4</div>
+            <div class="story-card">
+              <span class="story-tag">Emerging Tech</span>
+              <h3 class="story-title">Extended Reality (AR/VR)</h3>
+              <p class="story-desc">
+                Exploring immersive computing through augmented and virtual reality platforms. Studying spatial computing interfaces, 3D interaction design, and real-time rendering pipelines that will reshape education, healthcare, and entertainment industries.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    // Tab toggling logic
+    const tabBtns = document.querySelectorAll('.vision-tab-btn');
+    const panels = document.querySelectorAll('.dashboard-panel');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+
+        btn.classList.add('active');
+        const activePanel = document.getElementById(`panel-${btn.getAttribute('data-tab')}`);
+        if (activePanel) {
+          activePanel.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales Analytics | Vedha Sri Reddy</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    .project-container {
+      max-width: 1100px;
+      margin: 120px auto 60px;
+      padding: 0 1.5rem;
+    }
+
+    .back-btn {
+      position: fixed;
+      top: 2rem;
+      left: 2rem;
+      background: var(--glass-bg);
+      border: var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      padding: 0.6rem 1.4rem;
+      border-radius: 30px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      z-index: 1001;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: var(--transition-smooth);
+    }
+
+    .back-btn:hover {
+      background: var(--glass-bg-hover);
+      transform: translateX(-4px);
+    }
+
+    /* Filter Controls */
+    .filter-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    select.filter-select {
+      background: var(--glass-bg);
+      border: var(--glass-border);
+      padding: 0.6rem 1.2rem;
+      border-radius: 20px;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      color: var(--text-main);
+      outline: none;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: var(--glass-shadow);
+    }
+
+    select.filter-select:hover {
+      border-color: var(--color-lavender);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .kpi-title {
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-light);
+    }
+
+    .kpi-value {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .kpi-trend {
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .trend-up { color: #10b981; }
+    .trend-down { color: #f43f5e; }
+
+    /* Dashboard Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .chart-card {
+      padding: 2rem;
+      min-height: 350px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chart-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      color: var(--text-main);
+    }
+
+    .chart-container {
+      position: relative;
+      flex-grow: 1;
+      height: 280px;
+    }
+
+    @media (max-width: 900px) {
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .back-btn {
+        position: absolute;
+        top: 1.5rem;
+        left: 1.5rem;
+      }
+      .project-container {
+        margin-top: 80px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Canvas Orbs -->
+  <div class="bg-canvas">
+    <div class="bg-grid"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+  </div>
+
+  <a href="../../#projects" class="back-btn">← Back to Portfolio</a>
+
+  <div class="project-container">
+    
+    <div class="section-header" style="margin-bottom: 2rem;">
+      <span class="subtitle">Interactive Sandbox</span>
+      <h2 class="title">Sales Analytics Dashboard</h2>
+    </div>
+
+    <!-- Filter selectors -->
+    <div class="filter-section">
+      <div class="filter-group">
+        <label style="font-weight: 700; font-family: var(--font-heading); color: var(--text-muted);">Region:</label>
+        <select class="filter-select" id="region-filter">
+          <option value="all">All Regions</option>
+          <option value="na">North America</option>
+          <option value="eu">Europe</option>
+          <option value="apac">Asia Pacific</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label style="font-weight: 700; font-family: var(--font-heading); color: var(--text-muted);">Category:</label>
+        <select class="filter-select" id="category-filter">
+          <option value="all">All Categories</option>
+          <option value="electronics">Electronics</option>
+          <option value="apparel">Apparel</option>
+          <option value="office">Office Supplies</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- KPI widgets -->
+    <div class="kpi-grid">
+      
+      <div class="glass-card kpi-card tilt-card">
+        <span class="kpi-title">Gross Revenue</span>
+        <span class="kpi-value" id="kpi-revenue">$48,250</span>
+        <span class="kpi-trend trend-up" id="kpi-revenue-trend">▲ +12.4% MoM</span>
+      </div>
+
+      <div class="glass-card kpi-card tilt-card">
+        <span class="kpi-title">Sales Profit</span>
+        <span class="kpi-value" id="kpi-profit">$18,920</span>
+        <span class="kpi-trend trend-up" id="kpi-profit-trend">▲ +14.1% MoM</span>
+      </div>
+
+      <div class="glass-card kpi-card tilt-card">
+        <span class="kpi-title">Avg Order Value</span>
+        <span class="kpi-value" id="kpi-aov">$124.50</span>
+        <span class="kpi-trend trend-up" id="kpi-aov-trend">▲ +3.2% MoM</span>
+      </div>
+
+      <div class="glass-card kpi-card tilt-card">
+        <span class="kpi-title">Conversion Rate</span>
+        <span class="kpi-value" id="kpi-conversion">3.42%</span>
+        <span class="kpi-trend trend-up" id="kpi-conversion-trend">▲ +0.8% MoM</span>
+      </div>
+
+    </div>
+
+    <!-- Charts Grid Row 1 -->
+    <div class="charts-grid">
+      
+      <div class="glass-card chart-card reveal">
+        <h3>Revenue Trend (Jan - Jun)</h3>
+        <div class="chart-container">
+          <canvas id="revenueTrendChart"></canvas>
+        </div>
+      </div>
+
+      <div class="glass-card chart-card reveal delay-100">
+        <h3>Customer Segmentation</h3>
+        <div class="chart-container">
+          <canvas id="segmentationChart"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Charts Grid Row 2 -->
+    <div class="charts-grid">
+      
+      <div class="glass-card chart-card reveal">
+        <h3>Product Performance (Sales Units)</h3>
+        <div class="chart-container">
+          <canvas id="productPerfChart"></canvas>
+        </div>
+      </div>
+
+      <div class="glass-card chart-card reveal delay-100">
+        <h3>Regional Revenue Distribution</h3>
+        <div class="chart-container">
+          <canvas id="regionalChart"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Chart.js Engine -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <script>
+    // Complete multidimensional dataset matrix to support high-fidelity filtering transitions
+    const datasetMatrix = {
+      all: {
+        all: {
+          revenue: "$48,250", profit: "$18,920", aov: "$124.50", conv: "3.42%",
+          trends: [8200, 9400, 11200, 10500, 13400, 15150],
+          segments: [55, 30, 15], // Retail, Enterprise, Wholesale
+          products: [180, 120, 310, 240, 150], // Laptop, Smartphone, Buds, Watch, Tablet
+          regions: [18000, 14200, 16050] // NA, EU, APAC
+        },
+        electronics: {
+          revenue: "$32,100", profit: "$12,400", aov: "$245.00", conv: "2.85%",
+          trends: [5200, 6100, 7800, 6900, 9100, 10100],
+          segments: [40, 45, 15],
+          products: [180, 120, 310, 240, 150],
+          regions: [12000, 9100, 11000]
+        },
+        apparel: {
+          revenue: "$10,250", profit: "$4,120", aov: "$65.20", conv: "4.15%",
+          trends: [2000, 2100, 2300, 2100, 2600, 3150],
+          segments: [75, 10, 15],
+          products: [0, 0, 80, 150, 40], // Only clothing-relevant categories
+          regions: [3800, 3400, 3050]
+        },
+        office: {
+          revenue: "$5,900", profit: "$2,400", aov: "$42.10", conv: "3.90%",
+          trends: [1000, 1200, 1100, 1500, 1700, 1900],
+          segments: [50, 35, 15],
+          products: [50, 20, 40, 60, 80],
+          regions: [2200, 1700, 2000]
+        }
+      },
+      na: {
+        all: {
+          revenue: "$18,000", profit: "$7,200", aov: "$130.80", conv: "3.60%",
+          trends: [3100, 3400, 4100, 3900, 4800, 5200],
+          segments: [50, 35, 15],
+          products: [70, 40, 110, 90, 60],
+          regions: [18000, 0, 0]
+        },
+        electronics: {
+          revenue: "$12,000", profit: "$4,800", aov: "$260.00", conv: "2.90%",
+          trends: [2000, 2200, 2800, 2500, 3100, 3400],
+          segments: [35, 50, 15],
+          products: [70, 40, 110, 90, 60],
+          regions: [12000, 0, 0]
+        },
+        apparel: {
+          revenue: "$3,800", profit: "$1,520", aov: "$68.00", conv: "4.30%",
+          trends: [750, 800, 850, 900, 950, 1100],
+          segments: [70, 10, 20],
+          products: [0, 0, 40, 60, 20],
+          regions: [3800, 0, 0]
+        },
+        office: {
+          revenue: "$2,200", profit: "$880", aov: "$45.00", conv: "4.10%",
+          trends: [350, 400, 450, 500, 550, 700],
+          segments: [45, 40, 15],
+          products: [15, 10, 15, 20, 30],
+          regions: [2200, 0, 0]
+        }
+      },
+      eu: {
+        all: {
+          revenue: "$14,200", profit: "$5,540", aov: "$120.20", conv: "3.25%",
+          trends: [2400, 2800, 3300, 3100, 3900, 4500],
+          segments: [55, 30, 15],
+          products: [50, 40, 95, 80, 45],
+          regions: [0, 14200, 0]
+        },
+        electronics: {
+          revenue: "$9,100", profit: "$3,550", aov: "$235.00", conv: "2.75%",
+          trends: [1500, 1800, 2200, 2000, 2500, 2900],
+          segments: [40, 45, 15],
+          products: [50, 40, 95, 80, 45],
+          regions: [0, 9100, 0]
+        },
+        apparel: {
+          revenue: "$3,400", profit: "$1,360", aov: "$63.50", conv: "3.95%",
+          trends: [650, 700, 750, 800, 900, 1050],
+          segments: [75, 10, 15],
+          products: [0, 0, 25, 45, 15],
+          regions: [0, 3400, 0]
+        },
+        office: {
+          revenue: "$1,700", profit: "$630", aov: "$40.50", conv: "3.75%",
+          trends: [250, 300, 350, 300, 400, 550],
+          segments: [50, 35, 15],
+          products: [10, 5, 10, 15, 25],
+          regions: [0, 1700, 0]
+        }
+      },
+      apac: {
+        all: {
+          revenue: "$16,050", profit: "$6,180", aov: "$122.50", conv: "3.40%",
+          trends: [2700, 3200, 3800, 3500, 4700, 5450],
+          segments: [60, 25, 15],
+          products: [60, 40, 105, 70, 45],
+          regions: [0, 0, 16050]
+        },
+        electronics: {
+          revenue: "$11,000", profit: "$4,050", aov: "$240.00", conv: "2.90%",
+          trends: [1700, 2100, 2800, 2400, 3500, 3800],
+          segments: [45, 40, 15],
+          products: [60, 40, 105, 70, 45],
+          regions: [0, 0, 11000]
+        },
+        apparel: {
+          revenue: "$3,050", profit: "$1,240", aov: "$64.00", conv: "4.20%",
+          trends: [600, 600, 700, 600, 750, 1000],
+          segments: [80, 10, 10],
+          products: [0, 0, 15, 45, 5],
+          regions: [0, 0, 3050]
+        },
+        office: {
+          revenue: "$2,000", profit: "$890", aov: "$40.80", conv: "3.85%",
+          trends: [400, 500, 300, 500, 750, 650],
+          segments: [55, 30, 15],
+          products: [25, 5, 15, 25, 25],
+          regions: [0, 0, 2000]
+        }
+      }
+    };
+
+    // Keep references to charts to destroy and recreate cleanly
+    let trendChartInstance = null;
+    let segChartInstance = null;
+    let prodChartInstance = null;
+    let regChartInstance = null;
+
+    function getSelectedData() {
+      const region = document.getElementById('region-filter').value;
+      const category = document.getElementById('category-filter').value;
+      return datasetMatrix[region][category];
+    }
+
+    function initCharts() {
+      const data = getSelectedData();
+
+      // Chart 1: Line Chart (Revenue Trend)
+      const trendCtx = document.getElementById('revenueTrendChart').getContext('2d');
+      trendChartInstance = new Chart(trendCtx, {
+        type: 'line',
+        data: {
+          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+          datasets: [{
+            label: 'Monthly Revenue ($)',
+            data: data.trends,
+            borderColor: '#8b5cf6',
+            backgroundColor: 'rgba(139, 92, 246, 0.05)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0.4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { grid: { color: 'rgba(139, 92, 246, 0.05)' } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+
+      // Chart 2: Doughnut Chart (Customer segments)
+      const segCtx = document.getElementById('segmentationChart').getContext('2d');
+      segChartInstance = new Chart(segCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Retail', 'Enterprise', 'Wholesale'],
+          datasets: [{
+            data: data.segments,
+            backgroundColor: ['#8b5cf6', '#c084fc', '#f97316'],
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom' } }
+        }
+      });
+
+      // Chart 3: Bar Chart (Products Performance)
+      const prodCtx = document.getElementById('productPerfChart').getContext('2d');
+      prodChartInstance = new Chart(prodCtx, {
+        type: 'bar',
+        data: {
+          labels: ['Laptop', 'Smartphone', 'Buds', 'Watch', 'Tablet'],
+          datasets: [{
+            data: data.products,
+            backgroundColor: ['#8b5cf6', '#c084fc', '#f97316', '#ec4899', '#ffd1d1'],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { grid: { color: 'rgba(139, 92, 246, 0.05)' } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+
+      // Chart 4: Radar Chart (Regional sales distribution)
+      const regCtx = document.getElementById('regionalChart').getContext('2d');
+      regChartInstance = new Chart(regCtx, {
+        type: 'polarArea',
+        data: {
+          labels: ['North America', 'Europe', 'Asia Pacific'],
+          datasets: [{
+            data: data.regions,
+            backgroundColor: ['rgba(139, 92, 246, 0.65)', 'rgba(192, 132, 252, 0.65)', 'rgba(249, 115, 22, 0.65)'],
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom' } }
+        }
+      });
+    }
+
+    function updateDashboard() {
+      const data = getSelectedData();
+
+      // Update KPI HTML text
+      document.getElementById('kpi-revenue').textContent = data.revenue;
+      document.getElementById('kpi-profit').textContent = data.profit;
+      document.getElementById('kpi-aov').textContent = data.aov;
+      document.getElementById('kpi-conversion').textContent = data.conv;
+
+      // Update Chart Instances datasets
+      trendChartInstance.data.datasets[0].data = data.trends;
+      trendChartInstance.update();
+
+      segChartInstance.data.datasets[0].data = data.segments;
+      segChartInstance.update();
+
+      prodChartInstance.data.datasets[0].data = data.products;
+      prodChartInstance.update();
+
+      regChartInstance.data.datasets[0].data = data.regions;
+      regChartInstance.update();
+    }
+
+    // Attach listeners
+    document.getElementById('region-filter').addEventListener('change', updateDashboard);
+    document.getElementById('category-filter').addEventListener('change', updateDashboard);
+
+    // Initial load
+    window.onload = initCharts;
+  </script>
+</body>
+</html>
